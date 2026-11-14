@@ -6,7 +6,7 @@ import HTTPBackendObjectManager from './base-backend.js';
 export default class HTTPBonfireManager extends HTTPBackendObjectManager {
 	public get(campsite_id: string, bonfire_id: string) {
 		return this.client.get<BonfireViewDetailed>({
-			route: 'gg.campground.bonfire.getBonfire',
+			route: 'chat.campground.bonfire.getBonfire',
 			queries: { campsite_id, bonfire_id },
 		});
 	}
@@ -16,7 +16,7 @@ export default class HTTPBonfireManager extends HTTPBackendObjectManager {
 				Array<
 					BonfireViewInList & { permissions: Array<PermissionViewEmbedded & { permissions: string }> }
 				>
-			>({ route: 'gg.campground.bonfire.getBonfires', queries: { campsite_id } })
+			>({ route: 'chat.campground.bonfire.getBonfires', queries: { campsite_id } })
 			.then((resp) =>
 				resp.map((bonfire) => ({
 					...bonfire,
@@ -30,7 +30,7 @@ export default class HTTPBonfireManager extends HTTPBackendObjectManager {
 
 	public create(campsite_id: string, body: { name: string; description: string; position: number }) {
 		return this.client.post<BonfireViewDetailed>({
-			route: 'gg.campground.bonfire.createBonfire',
+			route: 'chat.campground.bonfire.createBonfire',
 			queries: { campsite_id },
 			body,
 		});
@@ -42,7 +42,7 @@ export default class HTTPBonfireManager extends HTTPBackendObjectManager {
 		body: { name?: string; description?: string; avatarUri?: string; bannerUri?: string },
 	) {
 		return this.client.post<BonfireViewInList>({
-			route: 'gg.campground.bonfire.updateBonfire',
+			route: 'chat.campground.bonfire.updateBonfire',
 			queries: { campsite_id, bonfire_id },
 			body,
 		});
@@ -50,7 +50,7 @@ export default class HTTPBonfireManager extends HTTPBackendObjectManager {
 
 	public move(bonfire_id: string, body: { position?: number }) {
 		return this.client.post<BonfireViewInList>({
-			route: 'gg.campground.bonfire.moveBonfire',
+			route: 'chat.campground.bonfire.moveBonfire',
 			queries: { bonfire_id },
 			body,
 		});
@@ -58,7 +58,7 @@ export default class HTTPBonfireManager extends HTTPBackendObjectManager {
 
 	public delete(campsite_id: string, bonfire_id: string) {
 		return this.client.post<BonfireViewInList>({
-			route: 'gg.campground.bonfire.deleteBonfire',
+			route: 'chat.campground.bonfire.deleteBonfire',
 			queries: { campsite_id, bonfire_id },
 		});
 	}

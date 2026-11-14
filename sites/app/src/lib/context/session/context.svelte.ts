@@ -32,7 +32,7 @@ export class Session {
 		const backendDomains: Record<string, PreferenceNavCampsite[]> = toLookup(
 			this.session.preferences.full.nav.items.filter(
 				(x) =>
-					x.$type === 'gg.campground.actor.defs#navCampsitePref'
+					x.$type === 'chat.campground.actor.defs#navCampsitePref'
 					&& typeof x.domain === 'string'
 					&& typeof x.id === 'string',
 			) ?? [],
@@ -70,7 +70,7 @@ export class Session {
 		campsites: CampsiteViewWithDomain[],
 		navItem: PreferenceNavbarItemAny,
 	): NavigationItemAny | void {
-		if (navItem.$type !== 'gg.campground.actor.defs#navCampsitePref') return;
+		if (navItem.$type !== 'chat.campground.actor.defs#navCampsitePref') return;
 
 		const campsite = campsites.find((y) => y.domain === navItem.domain && y.id === navItem.id);
 

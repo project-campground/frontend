@@ -5,14 +5,14 @@ import HTTPBackendObjectManager from './base-backend.js';
 export default class HTTPTentManager extends HTTPBackendObjectManager {
 	getMany(campsite_id: string, bonfire_id: string) {
 		return this.client.get<GetTentsOutput>({
-			route: 'gg.campground.tent.getTents',
+			route: 'chat.campground.tent.getTents',
 			queries: { campsite_id, bonfire_id },
 		});
 	}
 
 	get(tent_id: string) {
 		return this.client.get<TentViewDetailed>({
-			route: 'gg.campground.tent.getTent',
+			route: 'chat.campground.tent.getTent',
 			queries: { tent_id },
 		});
 	}
@@ -23,7 +23,7 @@ export default class HTTPTentManager extends HTTPBackendObjectManager {
 		body: { type: number; name: string; description: string; position: number },
 	) {
 		return this.client.post<TentViewDetailed>({
-			route: 'gg.campground.tent.createTent',
+			route: 'chat.campground.tent.createTent',
 			queries: { campsite_id, bonfire_id },
 			body: { viewType: 0, ...body },
 		});
@@ -31,7 +31,7 @@ export default class HTTPTentManager extends HTTPBackendObjectManager {
 
 	update(tent_id: string, body: { name?: string; description?: string; viewType?: number }) {
 		return this.client.post<TentViewDetailed>({
-			route: 'gg.campground.tent.updateTent',
+			route: 'chat.campground.tent.updateTent',
 			queries: { tent_id },
 			body,
 		});
@@ -45,7 +45,7 @@ export default class HTTPTentManager extends HTTPBackendObjectManager {
 			| { position: number },
 	) {
 		return this.client.post<TentViewDetailed>({
-			route: 'gg.campground.tent.moveTent',
+			route: 'chat.campground.tent.moveTent',
 			queries: { tent_id },
 			body,
 		});
@@ -53,7 +53,7 @@ export default class HTTPTentManager extends HTTPBackendObjectManager {
 
 	delete(tent_id: string) {
 		return this.client.post<MessageViewBasic>({
-			route: 'gg.campground.tent.deleteTent',
+			route: 'chat.campground.tent.deleteTent',
 			queries: { tent_id },
 		});
 	}

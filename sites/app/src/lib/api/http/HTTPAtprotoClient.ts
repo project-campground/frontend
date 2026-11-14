@@ -317,7 +317,7 @@ export default class HTTPAtprotoClient {
 	): Promise<CampsiteViewWithDomain[]> {
 		return this.fetchProxied<CampsiteViewBasic[]>(domain, {
 			method: 'GET',
-			route: `gg.campground.campsite.getActorCampsites`,
+			route: `chat.campground.campsite.getActorCampsites`,
 			queries: { campsites },
 		}).then((resp) => resp.map((campsite) => ({ ...campsite, domain })));
 	}
@@ -333,7 +333,7 @@ export default class HTTPAtprotoClient {
 	) {
 		return this.fetchProxied<CreateCampsiteOutput>(domain, {
 			method: 'POST',
-			route: 'gg.campground.campsite.createCampsite',
+			route: 'chat.campground.campsite.createCampsite',
 			body,
 		});
 	}

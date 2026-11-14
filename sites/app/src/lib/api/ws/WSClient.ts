@@ -49,7 +49,7 @@ export default class WSClient {
 		const serviceAuth = await this._config.httpClient
 			.getServiceAuth({
 				aud: `did:web:${this._config.url.split('/')[2]}`,
-				lxm: 'gg.campground.websocket.subscribe',
+				lxm: 'chat.campground.websocket.subscribe',
 			})
 			.then((resp) => ({ serviceAuth: resp.token }))
 			.catch(

@@ -20,8 +20,8 @@ export interface BlueskyPreference extends AtprotoPreference<
 	| 'app.bsky.actor.defs#liveEventPreferences'
 > {}
 
-export type CampgroundPreferencePrefix = 'gg.campground.actor.defs';
-export type CampgroundBlueskyPreferencePrefix = 'app.bsky.actor.defs#gg.campground.actor.defs';
+export type CampgroundPreferencePrefix = 'chat.campground.actor.defs';
+export type CampgroundBlueskyPreferencePrefix = 'app.bsky.actor.defs#chat.campground.actor.defs';
 
 export interface CampgroundPreferenceLocale extends AtprotoPreference<`${CampgroundBlueskyPreferencePrefix}.localePref`> {
 	language: 'en-US';

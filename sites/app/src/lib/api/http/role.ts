@@ -22,9 +22,10 @@ export default class HTTPRoleManager extends HTTPBackendObjectManager {
 
 	async getMany(campsite_id: string): Promise<GetRolesOutput> {
 		return this.client
-			.post<{
-				roles: RoleViewOutput[];
-			}>({ route: 'gg.campground.role.getRoles', queries: { campsite_id } })
+			.post<{ roles: RoleViewOutput[] }>({
+				route: 'chat.campground.role.getRoles',
+				queries: { campsite_id },
+			})
 			.then((resp) => ({ roles: resp.roles.map(HTTPRoleManager.createResponseView) }));
 	}
 
@@ -34,7 +35,7 @@ export default class HTTPRoleManager extends HTTPBackendObjectManager {
 	) {
 		return this.client
 			.post<RoleViewOutput>({
-				route: 'gg.campground.role.createRole',
+				route: 'chat.campground.role.createRole',
 				queries: { campsite_id },
 				body: HTTPRoleManager.createRequestBody(body),
 			})
@@ -50,7 +51,7 @@ export default class HTTPRoleManager extends HTTPBackendObjectManager {
 	) {
 		return this.client
 			.post<RoleViewOutput>({
-				route: 'gg.campground.role.updateRole',
+				route: 'chat.campground.role.updateRole',
 				queries: { campsite_id, role_id },
 				body: HTTPRoleManager.createRequestBody(body),
 			})
@@ -59,16 +60,18 @@ export default class HTTPRoleManager extends HTTPBackendObjectManager {
 
 	async move(campsite_id: string, role_id: string, position: number) {
 		return this.client
-			.post<{
-				roles: RoleViewOutput[];
-			}>({ route: 'gg.campground.role.moveRole', queries: { campsite_id, role_id }, body: { position } })
+			.post<{ roles: RoleViewOutput[] }>({
+				route: 'chat.campground.role.moveRole',
+				queries: { campsite_id, role_id },
+				body: { position },
+			})
 			.then((resp) => ({ permissions: resp.roles.map(HTTPRoleManager.createResponseView) }));
 	}
 
 	async delete(campsite_id: string, role_id: string) {
 		return this.client
 			.post<RoleViewOutput>({
-				route: 'gg.campground.role.deleteRole',
+				route: 'chat.campground.role.deleteRole',
 				queries: { campsite_id, role_id },
 			})
 			.then(HTTPRoleManager.createResponseView);

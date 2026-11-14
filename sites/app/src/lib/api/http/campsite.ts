@@ -20,7 +20,7 @@ export default class HTTPCampsiteManager extends HTTPBackendObjectManager {
 	public get(campsite_id: string) {
 		return this.client
 			.get<CampsiteViewDetailedOutput>({
-				route: 'gg.campground.campsite.getCampsite',
+				route: 'chat.campground.campsite.getCampsite',
 				queries: { campsite_id },
 			})
 			.then(HTTPCampsiteManager.getResponseBody);
@@ -38,7 +38,7 @@ export default class HTTPCampsiteManager extends HTTPBackendObjectManager {
 		},
 	) {
 		return this.client.post<CampsiteViewBasic>({
-			route: 'gg.campground.campsite.updateCampsite',
+			route: 'chat.campground.campsite.updateCampsite',
 			queries: { campsite_id },
 			body,
 		});
@@ -46,7 +46,7 @@ export default class HTTPCampsiteManager extends HTTPBackendObjectManager {
 
 	public delete(campsite_id: string) {
 		return this.client.post<null>({
-			route: 'gg.campground.campsite.deleteCampsite',
+			route: 'chat.campground.campsite.deleteCampsite',
 			queries: { campsite_id },
 		});
 	}

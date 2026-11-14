@@ -5,7 +5,7 @@ export default class HTTPInviteGlobalManager extends HTTPAtprotoObjectManager {
 	get(domain: string, invite_id: string) {
 		return this.client.fetchProxied<CampsiteInviteViewDetailed>(domain, {
 			method: 'GET',
-			route: 'gg.campground.invite.getInvite',
+			route: 'chat.campground.invite.getInvite',
 			queries: { invite_id },
 		});
 	}
@@ -13,7 +13,7 @@ export default class HTTPInviteGlobalManager extends HTTPAtprotoObjectManager {
 	use(domain: string, invite_id: string) {
 		return this.client.fetchProxied<null>(domain, {
 			method: 'POST',
-			route: 'gg.campground.invite.useInvite',
+			route: 'chat.campground.invite.useInvite',
 			queries: { invite_id },
 		});
 	}

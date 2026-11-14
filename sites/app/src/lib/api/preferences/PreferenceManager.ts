@@ -27,7 +27,8 @@ export default class PreferenceManager {
 	public hasInit: boolean = false;
 	public loaded: boolean = false;
 
-	private static CAMPGROUND_PREFERENCE_PREFIX = 'app.bsky.actor.defs#' + 'gg.campground.actor.defs.';
+	private static CAMPGROUND_PREFERENCE_PREFIX =
+		'app.bsky.actor.defs#' + 'chat.campground.actor.defs.';
 	private _onInit?: Array<() => Promise<unknown> | unknown> = [];
 
 	constructor(session: AuthContext) {
@@ -73,7 +74,7 @@ export default class PreferenceManager {
 					x.$type.startsWith(PreferenceManager.CAMPGROUND_PREFERENCE_PREFIX),
 				) ?? ([] as CampgroundPreference[]);
 
-			// Basically `app.bsky.whatever#examplePref`, but we also add `gg.campground.actor.defs` before `example`
+			// Basically `app.bsky.whatever#examplePref`, but we also add `chat.campground.actor.defs` before `example`
 			const preferenceEntries = preference.map(({ $type, ...pref }) => [
 				$type.split('#')[1].split('.').slice(-1)[0].slice(0, -'Pref'.length),
 				pref,
@@ -93,7 +94,7 @@ export default class PreferenceManager {
 
 	public addCampsiteToListGlobally(domain: string, id: string) {
 		const entry: PreferenceNavbarItemAny = {
-			$type: 'gg.campground.actor.defs#navCampsitePref',
+			$type: 'chat.campground.actor.defs#navCampsitePref',
 			domain,
 			id,
 		};
@@ -110,7 +111,7 @@ export default class PreferenceManager {
 		const newCampsiteList =
 			this.global.nav?.items.filter(
 				(x) =>
-					x.$type !== 'gg.campground.actor.defs#navCampsitePref'
+					x.$type !== 'chat.campground.actor.defs#navCampsitePref'
 					|| x.id !== campsiteId
 					|| x.domain !== domain,
 			) ?? [];

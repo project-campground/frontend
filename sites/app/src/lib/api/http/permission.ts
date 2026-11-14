@@ -41,7 +41,7 @@ export default class HTTPPermissionManager extends HTTPBackendObjectManager {
 	): Promise<PermissionViewDetailed[]> {
 		return this.client
 			.get<OutputView<PermissionViewDetailed>[]>({
-				route: 'gg.campground.permission.getPermissions',
+				route: 'chat.campground.permission.getPermissions',
 				queries: HTTPPermissionManager.createQueries(queries),
 			})
 			.then((permissions) => permissions.map(HTTPPermissionManager.createResponseView));
@@ -50,7 +50,7 @@ export default class HTTPPermissionManager extends HTTPBackendObjectManager {
 	async update(queries: PermissionQueries, body: Pick<PermissionView, 'permissions'>) {
 		return this.client
 			.post<OutputView<PermissionViewBasic>>({
-				route: 'gg.campground.permission.updatePermission',
+				route: 'chat.campground.permission.updatePermission',
 				queries: HTTPPermissionManager.createQueries(queries),
 				body: HTTPRoleManager.createRequestBody(body),
 			})

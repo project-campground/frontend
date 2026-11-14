@@ -4,7 +4,7 @@ import HTTPBackendObjectManager from './base-backend.js';
 export default class HTTPMemberBanManager extends HTTPBackendObjectManager {
 	getMany(campsite_id: string, offset: number = 0, limit: number = 50) {
 		return this.client.get<GetBansOutput>({
-			route: 'gg.campground.membership.getMemberBans',
+			route: 'chat.campground.member.getMemberBans',
 			queries: { campsite_id, offset, limit },
 		});
 	}
@@ -12,7 +12,7 @@ export default class HTTPMemberBanManager extends HTTPBackendObjectManager {
 	create(campsite_id: string, actor: string, body: { reason: string }) {
 		console.log({ campsite_id, actor });
 		return this.client.post<MemberBanView>({
-			route: 'gg.campground.membership.banMember',
+			route: 'chat.campground.member.banMember',
 			queries: { campsite_id, actor },
 			body,
 		});
@@ -20,7 +20,7 @@ export default class HTTPMemberBanManager extends HTTPBackendObjectManager {
 
 	delete(campsite_id: string, actor: string) {
 		return this.client.post<MemberBanView>({
-			route: 'gg.campground.membership.deleteMemberBan',
+			route: 'chat.campground.member.deleteMemberBan',
 			queries: { campsite_id, actor },
 		});
 	}

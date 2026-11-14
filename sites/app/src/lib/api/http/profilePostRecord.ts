@@ -2,7 +2,7 @@ import HTTPAtprotoObjectManager from './base-atproto.js';
 import { TID } from '@atproto/common-web';
 
 export default class HTTPProfilePostRecordManager extends HTTPAtprotoObjectManager {
-	public static RecordType: string = 'gg.campground.profile.post';
+	public static RecordType: string = 'chat.campground.profile.post';
 
 	create(record: {
 		parentUri?: string | undefined;
@@ -39,7 +39,7 @@ export default class HTTPProfilePostRecordManager extends HTTPAtprotoObjectManag
 		const a = await this.client.deleteRecord({
 			repo: this.client.actorDid!,
 			collection: HTTPProfilePostRecordManager.RecordType,
-			// at://did:.../gg.campground.profile.post/...
+			// at://did:.../chat.campground.profile.post/...
 			rkey: uri.split('/')[4],
 		});
 		return a;

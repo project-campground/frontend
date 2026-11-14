@@ -70,10 +70,6 @@ export default class HTTPBackendClient {
 		return this.fetchUnauthed<T>({ method: 'POST', ...config });
 	}
 
-	public getMe() {
-		return this.get<Me>({ route: `gg.campground.actor.getMe` });
-	}
-
 	public getServiceAuth(config: { exp?: number; lxm?: string }) {
 		return this.atproto.getServiceAuth({ aud: this.domain.split('#', 1)[0], ...config });
 	}

@@ -5,7 +5,7 @@ export default class HTTPProfileRecordManager extends HTTPAtprotoObjectManager {
 	public get(actor: string) {
 		return this.client.getRecord<CampgroundProfileRecord>({
 			repo: actor,
-			collection: `gg.campground.actor.profile`,
+			collection: `chat.campground.actor.profile`,
 			rkey: 'self',
 		});
 	}
@@ -15,7 +15,7 @@ export default class HTTPProfileRecordManager extends HTTPAtprotoObjectManager {
 
 		return this.client.putRecord({
 			repo: this.client.actorDid,
-			collection: 'gg.campground.actor.profile',
+			collection: 'chat.campground.actor.profile',
 			rkey: 'self',
 			record,
 		});
@@ -26,7 +26,7 @@ export default class HTTPProfileRecordManager extends HTTPAtprotoObjectManager {
 
 		return this.client.putRecord({
 			repo: this.client.actorDid,
-			collection: 'gg.campground.actor.profile',
+			collection: 'chat.campground.actor.profile',
 			rkey: 'self',
 			record: { ...record, updatedAt: new Date().toISOString() },
 		});
@@ -37,7 +37,7 @@ export default class HTTPProfileRecordManager extends HTTPAtprotoObjectManager {
 
 		return this.client.deleteRecord({
 			repo: this.client.actorDid,
-			collection: 'gg.campground.actor.profile',
+			collection: 'chat.campground.actor.profile',
 			rkey: 'self',
 		});
 	}

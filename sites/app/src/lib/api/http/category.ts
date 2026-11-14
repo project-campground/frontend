@@ -8,7 +8,7 @@ export default class HTTPCategoryManager extends HTTPBackendObjectManager {
 		body: { name: string; description: string; position: number },
 	) {
 		return this.client.post<TentCategoryViewDetailed>({
-			route: 'gg.campground.tent.createCategory',
+			route: 'chat.campground.tent.createCategory',
 			queries: { campsite_id, bonfire_id },
 			body,
 		});
@@ -16,7 +16,7 @@ export default class HTTPCategoryManager extends HTTPBackendObjectManager {
 
 	update(category_id: string, body: { name?: string; description?: string }) {
 		return this.client.post<TentCategoryViewDetailed>({
-			route: 'gg.campground.tent.updateCategory',
+			route: 'chat.campground.tent.updateCategory',
 			queries: { category_id },
 			body,
 		});
@@ -24,7 +24,7 @@ export default class HTTPCategoryManager extends HTTPBackendObjectManager {
 
 	move(category_id: string, body: { position: number } | { bonfireId: string; position: number }) {
 		return this.client.post<TentCategoryViewDetailed>({
-			route: 'gg.campground.tent.moveCategory',
+			route: 'chat.campground.tent.moveCategory',
 			queries: { category_id },
 			body,
 		});
@@ -32,7 +32,7 @@ export default class HTTPCategoryManager extends HTTPBackendObjectManager {
 
 	delete(category_id: string) {
 		return this.client.post<TentCategoryViewDetailed>({
-			route: 'gg.campground.tent.deleteCategory',
+			route: 'chat.campground.tent.deleteCategory',
 			queries: { category_id },
 		});
 	}

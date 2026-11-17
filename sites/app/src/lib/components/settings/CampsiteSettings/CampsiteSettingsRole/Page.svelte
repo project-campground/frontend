@@ -10,7 +10,7 @@
 		IconSettingsFilled,
 	} from '@tabler/icons-svelte';
 	import Role from './Role.svelte';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { ItemListSettingsContext, setItemListSettings } from '../../CommonSettings/context.svelte.ts';
 	import { RoleFlag } from '#lib/util/constants.js';
 	import { Form } from '@campground/form';
@@ -21,7 +21,7 @@
 	import { ContentMover } from '#lib/components/content/index.js';
 
 	const campsiteContext = getCampsiteContext();
-	const appview = getAppview();
+	const appview = getCds();
 	const settings = getSettings();
 
 	const context = new ItemListSettingsContext<RoleView>(

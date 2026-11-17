@@ -1,4 +1,4 @@
 import { createContext } from 'svelte';
-import type HTTPBackendClient from '#lib/api/http/HTTPBackendClient.js';
+import type CdsClient from '#lib/api/cds/CdsClient.js';
 
-export const [getAppview, setAppview] = createContext<HTTPBackendClient>();
+export const [getCds, setCds] = createContext<CdsClient>();

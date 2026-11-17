@@ -1,7 +1,7 @@
 import type { TentCategoryViewDetailed } from '#lib/types/campground/tent.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 
-export default class HTTPCategoryManager extends HTTPBackendObjectManager {
+export default class HTTPCategoryManager extends CdsObjectManager {
 	create(
 		campsite_id: string,
 		bonfire_id: string,

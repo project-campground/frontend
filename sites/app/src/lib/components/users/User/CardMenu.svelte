@@ -38,7 +38,6 @@
 	} from '@tabler/icons-svelte';
 	import { LocaleMessage } from '@campground/locale';
 	import { defineMessages } from '@formatjs/svelte-intl';
-	import { getSession } from '#lib/context/session/context.svelte.js';
 	import { localeStrings } from '#lib/locale/index.js';
 	import type { MemberViewBasic, MemberViewDetailed } from '#lib/types/campground/membership.js';
 	import {
@@ -46,11 +45,12 @@
 		hasCampsiteContext,
 	} from '../../../../routes/(global)/c/[campsite=campsite]/context.svelte.ts';
 	import { Role } from '#lib/components/campsite/index.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { toLookup } from '#lib/util/array.js';
 	import type { RoleView } from '#lib/types/campground/roles.js';
 	import { PermissionFlag, PermissionMax, RoleFlag } from '#lib/util/constants.js';
 	import { hasPermission } from '#lib/util/permissions.js';
+	import { getSession } from '#lib/context/session/context.svelte.js';
 
 	interface Props {
 		hideButtons?: boolean;
@@ -58,7 +58,7 @@
 		member?: Partial<Omit<MemberViewDetailed, 'user'>> & Omit<MemberViewBasic, 'user'>;
 	}
 
-	const appview = getAppview();
+	const appview = getCds();
 
 	async function removeRole(roleId: string) {
 		if (!campsiteContext?.campsite)

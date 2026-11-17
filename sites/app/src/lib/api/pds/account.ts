@@ -1,6 +1,6 @@
-import HTTPAtprotoObjectManager from './base-atproto.js';
+import PdsObjectManager from './base-pds.ts';
 
-export default class HTTPAccountManager extends HTTPAtprotoObjectManager {
+export default class PdsAccountManager extends PdsObjectManager {
 	public confirmEmail(props: { email: string; token: string }) {
 		return this.client.post<null>({ route: `com.atproto.server.requestPasswordReset`, body: props });
 	}

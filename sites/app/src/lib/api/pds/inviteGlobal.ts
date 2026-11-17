@@ -1,7 +1,7 @@
 import type { CampsiteInviteViewDetailed } from '#lib/types/campground/invites.js';
-import HTTPAtprotoObjectManager from './base-atproto.js';
+import PdsObjectManager from './base-pds.ts';
 
-export default class HTTPInviteGlobalManager extends HTTPAtprotoObjectManager {
+export default class InviteGlobalManager extends PdsObjectManager {
 	get(domain: string, invite_id: string) {
 		return this.client.fetchProxied<CampsiteInviteViewDetailed>(domain, {
 			method: 'GET',

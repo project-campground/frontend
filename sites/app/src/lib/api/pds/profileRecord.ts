@@ -1,7 +1,7 @@
 import type { CampgroundProfileRecord } from '#lib/types/campground/user.js';
-import HTTPAtprotoObjectManager from './base-atproto.js';
+import PdsObjectManager from './base-pds.ts';
 
-export default class HTTPProfileRecordManager extends HTTPAtprotoObjectManager {
+export default class ProfileRecordManager extends PdsObjectManager {
 	public get(actor: string) {
 		return this.client.getRecord<CampgroundProfileRecord>({
 			repo: actor,

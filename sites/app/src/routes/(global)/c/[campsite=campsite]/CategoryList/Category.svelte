@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { TentCategorySettings } from '#lib/components/settings/index.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { localeStrings } from '#lib/locale/index.js';
 	import type { TentCategoryViewInList } from '#lib/types/campground/tent.js';
 	import { LocaleMessage } from '@campground/locale';
@@ -12,17 +12,17 @@
 		MenuPortalInstance,
 		Menu,
 		rightClickMenuProps,
-		getMenuPortal,
 		rightClickMenu,
+		getMenuPortal,
 	} from '@campground/ui';
 	import { IconClipboardFilled, IconSettingsFilled, IconTrashFilled } from '@tabler/icons-svelte';
 	import type { Snippet } from 'svelte';
 	import { v4 } from 'uuid';
 	import { getCampsiteContext } from '../context.svelte.ts';
 	import { getPermissions, hasPermission } from '#lib/util/permissions.js';
-	import { PermissionFlag } from '#lib/util/constants.ts';
+	import { PermissionFlag } from '#lib/util/constants.js';
 
-	const appview = getAppview();
+	const appview = getCds();
 	const menuPortal = getMenuPortal();
 	const campsiteContext = getCampsiteContext();
 

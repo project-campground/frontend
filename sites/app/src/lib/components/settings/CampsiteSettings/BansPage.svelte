@@ -32,7 +32,7 @@
 	import { getLocale, LocaleMessage } from '@campground/locale';
 	import { localeStrings } from '#lib/locale/index.js';
 	import { getCampsiteContext } from '../../../../routes/(global)/c/[campsite=campsite]/context.svelte.ts';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { DataTable } from '@campground/data';
 	import { defineMessages } from '@formatjs/svelte-intl';
 	import { User } from '#lib/components/users/index.js';
@@ -46,7 +46,7 @@
 		settings.setForm(null);
 	});
 
-	const appview = getAppview();
+	const appview = getCds();
 	const campsiteContext = getCampsiteContext();
 
 	async function fetchMemberBans(count: number, offset: number) {

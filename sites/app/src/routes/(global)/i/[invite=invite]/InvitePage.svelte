@@ -17,9 +17,9 @@
 </script>
 
 <script lang="ts">
-	import { getAuth } from '#lib/context/auth/context.svelte.ts';
+	import { getAuth } from '#lib/context/auth/context.svelte.js';
 	import { CampsiteCard } from '#lib/components/pages/index.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { localeStrings } from '#lib/locale/index.js';
 	import { goto } from '$app/navigation';
 	import { LocaleMessage } from '@campground/locale';
@@ -30,7 +30,7 @@
 	const { id, domain }: { id: string; domain: string } = $props();
 
 	const session = getAuth();
-	const appview = getAppview();
+	const appview = getCds();
 	const invite = $derived(await appview.invites.get(id));
 	const campsite = $derived(invite.campsite);
 

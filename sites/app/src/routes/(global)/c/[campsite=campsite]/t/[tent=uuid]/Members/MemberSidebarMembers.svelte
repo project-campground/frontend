@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import type { MemberViewBasic } from '#lib/types/campground/membership.js';
 	import { getCampsiteContext } from '../../../context.svelte.ts';
 	import MemberList from './MemberList.svelte';
 
 	const campsiteContext = getCampsiteContext();
 	const campsite = $derived(campsiteContext.campsite!);
-	const appview = getAppview();
+	const appview = getCds();
 
 	// TODO: reuse tent infinite scroller for member list
 	let members: MemberViewBasic[] = $derived(

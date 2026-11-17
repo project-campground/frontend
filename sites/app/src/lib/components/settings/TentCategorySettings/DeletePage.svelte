@@ -4,10 +4,10 @@
 	import { DeleteSettings } from '../CommonSettings/index.ts';
 	import { getSettings } from '../Settings/context.svelte.ts';
 	import { localeStrings } from '#lib/locale/index.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 
 	const locale = getLocale();
-	const appview = getAppview();
+	const appview = getCds();
 	const { value } = getSettings<TentCategoryViewDetailed>();
 
 	async function doDelete() {

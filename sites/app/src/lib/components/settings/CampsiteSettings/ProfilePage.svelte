@@ -15,13 +15,13 @@
 	import { localeStrings } from '#lib/locale/index.js';
 	import { getCampsiteContext } from '../../../../routes/(global)/c/[campsite=campsite]/context.svelte.ts';
 	import type { CampsiteViewBasic } from '#lib/types/campground/campsites.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { DescriptionLimits, NameLimits } from '#lib/util/limits.js';
 	import { PermissionFlag } from '#lib/util/constants.js';
 
 	const settings = getSettings();
 	const campsiteContext = getCampsiteContext();
-	const appview = getAppview();
+	const appview = getCds();
 	const cannotManage = $derived(
 		(campsiteContext.permissions & PermissionFlag.ManageCampsite) === 0n,
 	);
@@ -33,7 +33,6 @@
 
 		settings.setForm(form.getForm());
 	});
-
 	type CampsiteProfileForm = Pick<CampsiteViewBasic, 'description' | 'name' | 'tags'> & {
 		avatar?: ImageFieldValue;
 		banner?: ImageFieldValue;

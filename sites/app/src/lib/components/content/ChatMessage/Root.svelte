@@ -6,7 +6,7 @@
 	import type { Snippet } from 'svelte';
 	import { getTextTent } from './context.svelte.ts';
 	import MessageEditor from '#lib/components/editor/MessageEditor/Root.svelte';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import ContextMenu from './ChatMessageMenu/RightClick.svelte';
 	import Toolbar from './ChatMessageMenu/Toolbar.svelte';
 	import Reply from './Reply.svelte';
@@ -18,10 +18,9 @@
 	import { MessageState } from './types.ts';
 
 	const menuPortal = getMenuPortal();
-
 	const { message, state: loadState, error, continuousMessage }: RootProps = $props();
 
-	const appview = getAppview();
+	const appview = getCds();
 
 	async function updateMessage(content: string) {
 		textTent.clearEditingMessage();

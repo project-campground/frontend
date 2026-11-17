@@ -3,9 +3,9 @@ import type {
 	GetMembersDetailedOutput,
 	GetMembersOutput,
 } from '#lib/types/campground/membership.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 
-export default class HTTPMemberManager extends HTTPBackendObjectManager {
+export default class HTTPMemberManager extends CdsObjectManager {
 	getMany(campsite_id: string, offsetOrIds: string[] | number) {
 		return this.client.get<GetMembersOutput>({
 			route: 'chat.campground.member.getMembers',

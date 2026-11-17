@@ -1,11 +1,11 @@
 import { decodeSequence, encode } from 'cbor2';
 import type { KeyValueEncoded } from 'cbor2/sorts';
 import { stringify } from 'uuid';
-import type HTTPAtprotoClient from '../http/HTTPAtprotoClient.ts';
+import type PdsClient from '../pds/PdsClient.ts';
 import { asapScheduler, observeOn, Subject, type Observable } from 'rxjs';
 import type { WSFrameHeader, WSFrameHeaderTyped, WSMessage, WSStateMessage } from './message.ts';
 
-type Config = { url: string; httpClient?: HTTPAtprotoClient };
+type Config = { url: string; httpClient?: PdsClient };
 
 const mapObjectValue = (value: unknown): unknown =>
 	value instanceof Uint8Array ? stringify(value as Uint8Array)

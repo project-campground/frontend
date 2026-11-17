@@ -28,8 +28,8 @@
 	import { defineMessages } from '@formatjs/svelte-intl';
 	import ProfileSetup from './GettingStartedModal.svelte';
 	import { onMount } from 'svelte';
-	import { setAppview } from '#lib/context/api.js';
-	import HTTPBackendClient from '#lib/api/http/HTTPBackendClient.js';
+	import { setCds } from '#lib/context/api.js';
+	import CdsClient from '#lib/api/cds/CdsClient.js';
 	import { defaultAppview } from '#lib/api/api.config.js';
 	import ErrorPlaceholder from '#lib/components/ErrorPlaceholder.svelte';
 
@@ -50,9 +50,9 @@
 	});
 
 	const menuPortal = new MenuPortal();
-	const defaultAppviewDomain = defaultAppview.url.split('//')[1];
+	const defaultCdsDomain = defaultAppview.url.split('//')[1];
 
-	setAppview(new HTTPBackendClient(auth, () => defaultAppviewDomain));
+	setCds(new CdsClient(auth, () => defaultCdsDomain));
 	setSession(session);
 	setMenuPortal(menuPortal);
 </script>

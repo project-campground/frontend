@@ -17,7 +17,7 @@
 </script>
 
 <script lang="ts">
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { localeStrings } from '#lib/locale/index.js';
 	import { LocaleMessage } from '@campground/locale';
 	import { Button, Dialog, getModal, Para } from '@campground/ui';
@@ -25,7 +25,7 @@
 	import { getCampsiteContext } from '../context.svelte.ts';
 	import { goto } from '$app/navigation';
 
-	const appview = getAppview();
+	const appview = getCds();
 	const modal = getModal();
 	const campsiteContext = getCampsiteContext();
 

@@ -1,5 +1,5 @@
-import { defaultXrpcPrefix, defaultPds } from '../api.config.js';
-import type { HTTPRefreshLogin } from './HTTPErrorHandler.js';
+import { defaultXrpcPrefix, defaultPds } from '../api.config.ts';
+import type { HTTPRefreshLogin } from './HTTPErrorHandler.ts';
 import type {
 	AuthResultRefresh,
 	AuthResultLogin,
@@ -10,21 +10,21 @@ import type {
 	GetRecordListResponse,
 	PutRecordResponse,
 } from '#lib/types/atproto/record.js';
-import HTTPPreferenceManager from './preference.ts';
+import HTTPPreferenceManager from '../pds/preference.ts';
 import type { GetSession } from '#lib/types/atproto/session.js';
-import HTTPAccountManager from './account.ts';
+import PdsAccountManager from './account.ts';
 import type { DescribedServer } from '#lib/types/atproto/server.js';
-import HTTPProfilePostRecordManager from './profilePostRecord.js';
-import HTTPBackendClient from './HTTPBackendClient.js';
+import ProfilePostRecordManager from './profilePostRecord.ts';
+import CdsClient from '../cds/CdsClient.ts';
 import type {
 	CampsiteViewBasic,
 	CampsiteViewWithDomain,
 	CreateCampsiteOutput,
 } from '#lib/types/campground/campsites.js';
-import HTTPProfileRecordManager from './profileRecord.js';
-import HTTPInviteGlobalManager from './inviteGlobal.js';
-import XrpcError from '../XrpcError.js';
-import HTTPIdentityManager from './identity.js';
+import ProfileRecordManager from './profileRecord.ts';
+import InviteGlobalManager from './inviteGlobal.ts';
+import XrpcError from '../XrpcError.ts';
+import HTTPIdentityManager from '../pds/identity.js';
 
 type HTTPMethodXRPC = 'GET' | 'POST';
 type HTTPMethod = HTTPMethodXRPC | 'DELETE' | 'OPTION' | 'HEAD' | 'PUT' | 'PATCH';
@@ -50,7 +50,7 @@ export interface RequestConfig {
 	queries?: Record<string, QueryType | QueryType[]>;
 }
 
-export default class HTTPAtprotoClient {
+export default class PdsClient {
 	private static _default: HTTPConfig = {
 		url: defaultPds.url,
 		routePrefix: defaultXrpcPrefix,
@@ -62,15 +62,15 @@ export default class HTTPAtprotoClient {
 	private _config: HTTPConfig;
 	private _onRefreshLogin?: HTTPRefreshLogin;
 
-	public invitesGlobal = new HTTPInviteGlobalManager(this);
-	public account = new HTTPAccountManager(this);
+	public invitesGlobal = new InviteGlobalManager(this);
+	public account = new PdsAccountManager(this);
 	public identity = new HTTPIdentityManager(this);
-	public profileRecords = new HTTPProfileRecordManager(this);
-	public profilePostRecords = new HTTPProfilePostRecordManager(this);
+	public profileRecords = new ProfileRecordManager(this);
+	public profilePostRecords = new ProfilePostRecordManager(this);
 	public preference = new HTTPPreferenceManager(this);
 
 	constructor(config: Partial<HTTPConfig>, onRefreshLogin?: HTTPRefreshLogin) {
-		this._config = { ...HTTPAtprotoClient._default, ...config };
+		this._config = { ...PdsClient._default, ...config };
 		this._onRefreshLogin = onRefreshLogin;
 	}
 
@@ -93,7 +93,7 @@ export default class HTTPAtprotoClient {
 		{ authFactorToken, ...auth }: { identifier: string; authFactorToken?: string; password: string },
 		requestConfig: Partial<RequestPrefixed> = {},
 	) {
-		return HTTPAtprotoClient.atprotoFetch<AuthResultLogin>({
+		return PdsClient.atprotoFetch<AuthResultLogin>({
 			method: 'POST',
 			route: 'com.atproto.server.createSession',
 			body: { ...auth, authFactorToken: authFactorToken ?? '', allowTakenDown: true },
@@ -102,7 +102,7 @@ export default class HTTPAtprotoClient {
 	}
 
 	public static describeServer(requestConfig: Partial<RequestPrefixed> = {}) {
-		return HTTPAtprotoClient.atprotoFetch<DescribedServer>({
+		return PdsClient.atprotoFetch<DescribedServer>({
 			method: 'GET',
 			route: 'com.atproto.server.describeServer',
 			...requestConfig,
@@ -122,7 +122,7 @@ export default class HTTPAtprotoClient {
 		},
 		requestConfig: Partial<RequestPrefixed> = {},
 	) {
-		return HTTPAtprotoClient.atprotoFetch<AuthResultRegister>({
+		return PdsClient.atprotoFetch<AuthResultRegister>({
 			method: 'POST',
 			route: `com.atproto.server.createAccount`,
 			body: props,
@@ -178,7 +178,7 @@ export default class HTTPAtprotoClient {
 	}
 
 	public async refreshSession(requestConfig: Partial<RequestPrefixed> = {}) {
-		const resp = await HTTPAtprotoClient.atprotoFetch<AuthResultRefresh>({
+		const resp = await PdsClient.atprotoFetch<AuthResultRefresh>({
 			method: 'POST',
 			route: 'com.atproto.server.refreshSession',
 			headers: { Authorization: `Bearer ${this._config.refreshAuth}` },
@@ -201,7 +201,7 @@ export default class HTTPAtprotoClient {
 
 	public async fetchUnauthed<T>({ method, body, queries, route, request }: RequestConfig) {
 		const doFetch = (auth: string | undefined) =>
-			HTTPAtprotoClient.atprotoFetch<T>({
+			PdsClient.atprotoFetch<T>({
 				url: this._config.url,
 				routePrefix: this._config.routePrefix,
 				body,
@@ -251,7 +251,7 @@ export default class HTTPAtprotoClient {
 	public fetchProxied<T>(domain: string, request: RequestConfig) {
 		if (!this.actorDid) throw new Error('This ATProtocol route requires authentication');
 
-		return this.fetchProxiedUnauthed<T>(HTTPBackendClient.getProxyFromDomain(domain), request);
+		return this.fetchProxiedUnauthed<T>(CdsClient.getProxyFromDomain(domain), request);
 	}
 
 	public get<T>(config: Omit<RequestConfig, 'method' | 'body'>) {

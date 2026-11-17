@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Card, Para, Stack } from '@campground/ui';
 	import { getCampsiteContext } from '../../../../../routes/(global)/c/[campsite=campsite]/context.svelte.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { Form } from '@campground/form';
 	import { getSettings } from '../../Settings/context.svelte.js';
 	import PermissionItem from './PermissionButton.svelte';
@@ -13,7 +13,7 @@
 	import Header from './Header.svelte';
 
 	const campsiteContext = getCampsiteContext();
-	const appview = getAppview();
+	const appview = getCds();
 	const settings = getSettings();
 
 	const { ...locationQueries }: PageProps = $props();

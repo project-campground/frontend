@@ -2,7 +2,7 @@
 	import { Main, theme } from '@campground/ui';
 	import type { LayoutProps } from './$types.js';
 	import { LocaleContext, setLocale } from '@campground/locale';
-	import { AuthContext, setAuth } from '#lib/context/auth/context.svelte.ts';
+	import { AuthContext, setAuth } from '#lib/context/auth/context.svelte.js';
 	import { onMount } from 'svelte';
 
 	const { children }: LayoutProps = $props();

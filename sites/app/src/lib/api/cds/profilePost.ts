@@ -3,9 +3,9 @@ import type {
 	ProfilePostViewDetailed,
 	ProfilePostViewParented,
 } from '#lib/types/campground/user.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 
-export default class HTTPProfilePostManager extends HTTPBackendObjectManager {
+export default class HTTPProfilePostManager extends CdsObjectManager {
 	getMany(actor: string, replies: boolean = false, offset: number = 0, limit: number = 50) {
 		return this.client.get<{ posts: ProfilePostViewParented[] }>({
 			route: `chat.campground.profile.getPosts`,

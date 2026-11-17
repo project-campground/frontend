@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { getCampsiteContext } from '../../context.svelte.ts';
 	import MemberSidebar from './Members/MemberSidebar.svelte';
 	import TextTent from './Text/TextTent.svelte';
 
 	const { tentId }: { tentId: string } = $props();
 	const campsiteContext = getCampsiteContext();
-	const appview = getAppview();
+	const appview = getCds();
 
 	const tent = $derived(await appview.tents.get(tentId));
 

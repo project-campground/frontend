@@ -31,7 +31,7 @@
 	import { getLocale, LocaleMessage } from '@campground/locale';
 	import { localeStrings } from '#lib/locale/index.js';
 	import { DataTable } from '@campground/data';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { User } from '#lib/components/index.js';
 	import { Role } from '#lib/components/campsite/index.js';
 	import { RoleFlag } from '#lib/util/constants.js';
@@ -44,7 +44,7 @@
 			campsiteContext.setActiveBonfire(campsiteContext.homeBonfire.id);
 	});
 
-	const appview = getAppview();
+	const appview = getCds();
 
 	async function fetchMembers(count: number, offset: number) {
 		if (!campsiteContext.campsite) return [];

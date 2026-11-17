@@ -3,13 +3,13 @@
 	import { DeleteSettings } from '../CommonSettings/index.ts';
 	import { getSettings } from '../Settings/context.svelte.ts';
 	import { localeStrings } from '#lib/locale/index.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import type { BonfireViewInList } from '#lib/types/campground/bonfires.js';
 	import { getCampsiteContext } from '../../../../routes/(global)/c/[campsite=campsite]/context.svelte.ts';
 
 	const campsiteContext = getCampsiteContext();
 	const locale = getLocale();
-	const appview = getAppview();
+	const appview = getCds();
 	const { value } = getSettings<BonfireViewInList>();
 
 	async function doDelete() {

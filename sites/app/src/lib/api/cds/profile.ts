@@ -1,7 +1,7 @@
 import type { ProfileViewDetailed } from '#lib/types/campground/user.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 
-export default class HTTPProfileManager extends HTTPBackendObjectManager {
+export default class HTTPProfileManager extends CdsObjectManager {
 	public get(actor: string) {
 		return this.client.get<ProfileViewDetailed>({
 			route: `chat.campground.actor.getProfile`,

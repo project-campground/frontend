@@ -29,16 +29,17 @@
 	} from '@campground/ui';
 	import { getItemListSettings } from '../../CommonSettings/context.svelte.ts';
 	import { IconTrashFilled, IconUserFilled } from '@tabler/icons-svelte';
-	import { LocaleMessage } from '@campground/locale';
+	import { getLocale, LocaleMessage } from '@campground/locale';
 	import { localeStrings } from '#lib/locale/index.js';
 	import { RoleFlag } from '#lib/util/constants.js';
 	import { defineMessages } from '@formatjs/svelte-intl';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { ContentMover } from '#lib/components/content/index.js';
 
 	const roleSettings = getItemListSettings();
 	const menuPortal = getMenuPortal();
-	const appview = getAppview();
+	const appview = getCds();
+	const locale = getLocale();
 
 	const { role }: { role: RoleView } = $props();
 	const isActive = $derived(roleSettings.selected === role);
@@ -52,11 +53,6 @@
 	}
 </script>
 
-{#snippet defaultDisabledTooltip(instance: MenuPortalInstance)}
-	<Tooltip {instance}>
-		<LocaleMessage {...localeMessages.defaultDisabled} />
-	</Tooltip>
-{/snippet}
 {#snippet contextMenu(instance: MenuPortalInstance<PointerEvent>)}
 	<Menu.Root {...rightClickMenuProps(instance)}>
 		<Menu.List>
@@ -64,7 +60,9 @@
 				<Menu.Button
 					color="danger"
 					disabled={isDefault}
-					{@attach isDefault ? tooltip(menuPortal, defaultDisabledTooltip) : null}
+					{@attach isDefault ?
+						tooltip(menuPortal, locale.formatMessage(localeMessages.defaultDisabled))
+					:	null}
 					onclick={deleteRole}
 				>
 					<IconTrashFilled />

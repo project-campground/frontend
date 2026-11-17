@@ -11,16 +11,16 @@
 	import { getSettings } from '../Settings/context.svelte.ts';
 	import { LocaleMessage } from '@campground/locale';
 	import { localeStrings } from '#lib/locale/index.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { DescriptionLimits, NameLimits } from '#lib/util/limits.js';
 	import type { BonfireViewInList } from '#lib/types/campground/bonfires.js';
 	import { getCampsiteContext } from '../../../../routes/(global)/c/[campsite=campsite]/context.svelte.ts';
 	import { getPermissions } from '#lib/util/permissions.js';
-	import { PermissionFlag, PermissionMax } from '#lib/util/constants.js';
+	import { PermissionFlag } from '#lib/util/constants.js';
 
 	const campsiteContext = getCampsiteContext();
 	const settings = getSettings<BonfireViewInList>();
-	const appview = getAppview();
+	const appview = getCds();
 
 	let form: Form | null = $state(null);
 	let bonfire: BonfireViewInList = $derived(settings.value);

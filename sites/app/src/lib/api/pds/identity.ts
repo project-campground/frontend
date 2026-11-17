@@ -1,7 +1,7 @@
 import XrpcError from '../XrpcError.ts';
-import HTTPAtprotoObjectManager from './base-atproto.ts';
+import PdsObjectManager from '../pds/base-pds.ts';
 
-export default class HTTPIdentityManager extends HTTPAtprotoObjectManager {
+export default class HTTPIdentityManager extends PdsObjectManager {
 	public async resolveHandle(handle: string) {
 		return this.client
 			.get<{ did: string }>({ route: `com.atproto.identity.resolveHandle`, queries: { handle } })

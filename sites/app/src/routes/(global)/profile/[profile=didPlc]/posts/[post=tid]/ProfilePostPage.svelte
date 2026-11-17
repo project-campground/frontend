@@ -17,9 +17,9 @@
 </script>
 
 <script lang="ts">
-	import { getAppview } from '#lib/context/api.js';
-	import { getSession } from '#lib/context/session/context.svelte.ts';
-	import HTTPProfilePostRecordManager from '#lib/api/http/profilePostRecord.js';
+	import { getCds } from '#lib/context/api.js';
+	import { getSession } from '#lib/context/session/context.svelte.js';
+	import HTTPProfilePostRecordManager from '#lib/api/pds/profilePostRecord.js';
 	import { ProfilePost } from '#lib/components/index.js';
 	import { PagePlaceholder, Threaded } from '@campground/ui';
 	import ProfilePostCreator from '../../ProfilePostCreator.svelte';
@@ -27,10 +27,10 @@
 	import { defineMessages } from '@formatjs/svelte-intl';
 	import { LocaleMessage } from '@campground/locale';
 
-	const appview = getAppview();
+	const appview = getCds();
 	const currentUser = getSession();
 
-	function onReplyCreate(content: string) {
+	async function onReplyCreate(content: string) {
 		const createdAt = new Date().toISOString();
 		const parentUri = `at://${did}/${HTTPProfilePostRecordManager.RecordType}/${postId}`;
 

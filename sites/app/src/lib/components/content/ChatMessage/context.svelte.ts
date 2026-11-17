@@ -1,4 +1,4 @@
-import type HTTPBackendClient from '#lib/api/http/HTTPBackendClient.ts';
+import type CdsClient from '#lib/api/cds/CdsClient.js';
 import type { MessageViewWithReplies } from '#lib/types/campground/content.js';
 import { createContext } from 'svelte';
 import { MessageState, type MessageViewInChat } from './types.ts';
@@ -18,7 +18,7 @@ export class TextTentContext {
 		this.nonSystemMessages[this.editingMessageIndex],
 	);
 
-	constructor(public appview: HTTPBackendClient) {}
+	constructor(public appview: CdsClient) {}
 
 	public async deleteMessage(tentId: string, messageId: string) {
 		const loadedMessage = this.messages.findIndex((x) => x.id === messageId);

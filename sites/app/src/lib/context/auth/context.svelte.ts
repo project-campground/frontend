@@ -1,5 +1,5 @@
 import { createContext } from 'svelte';
-import HTTPAtprotoClient from '../../api/http/HTTPAtprotoClient.ts';
+import PdsClient from '../../api/pds/PdsClient.ts';
 import PreferenceManager from '../../api/preferences/PreferenceManager.ts';
 import type {
 	CachedAuth,
@@ -32,8 +32,8 @@ export class AuthContext {
 			},
 		});
 
-	public atproto: HTTPAtprotoClient = $derived(
-		new HTTPAtprotoClient(
+	public atproto: PdsClient = $derived(
+		new PdsClient(
 			this.auth.authenticated ?
 				{
 					auth: this.auth.user.accessJwt,
@@ -51,7 +51,7 @@ export class AuthContext {
 		save: boolean,
 		server: string,
 	): Promise<AuthResultLogin> {
-		const data = await HTTPAtprotoClient.login(details, { url: server });
+		const data = await PdsClient.login(details, { url: server });
 
 		if (save) this.saveAccount({ handle: data.handle, email: data.email, server });
 

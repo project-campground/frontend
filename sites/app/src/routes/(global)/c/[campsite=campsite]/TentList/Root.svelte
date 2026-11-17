@@ -2,7 +2,7 @@
 	import { Stack } from '@campground/ui';
 	import TentListTent from './Tent.svelte';
 	import TentMover from '../../../../../lib/components/content/ContentMover/Discrete.svelte';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import type { TentViewInList } from '#lib/types/campground/tent.js';
 
 	const {
@@ -12,7 +12,7 @@
 	}: { categoryId?: string | null; tents: TentViewInList[]; domain: string } = $props();
 
 	const bottomTents = $derived(tents.slice(-1));
-	const appview = getAppview();
+	const appview = getCds();
 
 	async function moveTentToBottom(tentId: string) {
 		const position = (bottomTents[0]?.position ?? -1) + 1;

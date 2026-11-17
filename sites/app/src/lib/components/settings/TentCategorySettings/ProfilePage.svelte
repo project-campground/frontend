@@ -4,7 +4,7 @@
 	import { getSettings } from '../Settings/context.svelte.ts';
 	import { LocaleMessage } from '@campground/locale';
 	import { localeStrings } from '#lib/locale/index.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import type { TentCategoryViewInList } from '#lib/types/campground/tent.js';
 	import { DescriptionLimits, NameLimits } from '#lib/util/limits.js';
 	import { PermissionFlag } from '#lib/util/constants.js';
@@ -12,7 +12,7 @@
 
 	const settings = getSettings<TentCategoryViewInList>();
 	const permissionsContext = getPermissionContext();
-	const appview = getAppview();
+	const appview = getCds();
 	const cannotManage = $derived(
 		(permissionsContext.permissions & PermissionFlag.ManageTents) === 0n,
 	);

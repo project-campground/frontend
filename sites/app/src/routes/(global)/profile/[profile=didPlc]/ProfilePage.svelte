@@ -22,26 +22,26 @@
 </script>
 
 <script lang="ts">
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { PagePlaceholder, Para, Tabs } from '@campground/ui';
 	import { LocaleMessage } from '@campground/locale';
 	import { IconArrowBack, IconFlameFilled } from '@tabler/icons-svelte';
 	import ProfileFeed from './ProfileFeed.svelte';
-	import { getSession } from '#lib/context/session/context.svelte.ts';
+	import { getSession } from '#lib/context/session/context.svelte.js';
 	import ProfilePostCreator from './ProfilePostCreator.svelte';
 	import ProfilePageColumn from './ProfilePageColumn.svelte';
 	import ProfilePageHeader from './ProfilePageHeader.svelte';
 	import ProfileFeedSkeleton from './ProfileFeedSkeleton.svelte';
 	import { defineMessages } from '@formatjs/svelte-intl';
 	import { localeStrings } from '#lib/locale/index.js';
-	import { User } from '#lib/components/index.ts';
+	import { User } from '#lib/components/index.js';
 
-	const appview = getAppview();
+	const appview = getCds();
 	const currentUser = getSession();
 
 	let mainProfileFeed: ProfileFeed | null = $state(null);
 
-	function onPostCreate(content: string) {
+	async function onPostCreate(content: string) {
 		const createdAt = new Date().toISOString();
 
 		return appview.atproto.profilePostRecords

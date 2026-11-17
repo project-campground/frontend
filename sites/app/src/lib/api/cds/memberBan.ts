@@ -1,7 +1,7 @@
 import type { MemberBanView, GetBansOutput } from '#lib/types/campground/membership.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 
-export default class HTTPMemberBanManager extends HTTPBackendObjectManager {
+export default class HTTPMemberBanManager extends CdsObjectManager {
 	getMany(campsite_id: string, offset: number = 0, limit: number = 50) {
 		return this.client.get<GetBansOutput>({
 			route: 'chat.campground.member.getMemberBans',

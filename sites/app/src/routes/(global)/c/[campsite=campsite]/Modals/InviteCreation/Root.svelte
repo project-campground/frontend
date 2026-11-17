@@ -12,7 +12,7 @@
 </script>
 
 <script lang="ts">
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 
 	import { FieldControl, FieldLabel, Form, NumberField, SubmitButton } from '@campground/form';
 	import { getLocale, LocaleMessage } from '@campground/locale';
@@ -21,9 +21,9 @@
 	import { localeStrings } from '#lib/locale/index.js';
 	import { defineMessages } from '@formatjs/svelte-intl';
 	import { IconEyeFilled } from '@tabler/icons-svelte';
-	import type HTTPInviteManager from '#lib/api/http/invite.ts';
+	import type HTTPInviteManager from '#lib/api/cds/invite.ts';
 
-	const appview = getAppview();
+	const cds = getCds();
 	const campsiteContext = getCampsiteContext();
 	const campsite = $derived(campsiteContext.campsite!);
 	const locale = getLocale();
@@ -34,7 +34,7 @@
 	let url: string = $derived(`${window.location.origin}/i/${id}@${campsiteContext.domain}`);
 
 	async function createInvite(props: Parameters<typeof HTTPInviteManager.prototype.create>[1]) {
-		return appview.invites.create(campsite.id, props).then((resp) => {
+		return cds.invites.create(campsite.id, props).then((resp) => {
 			id = resp.id;
 			return resp;
 		});

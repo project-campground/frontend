@@ -1,8 +1,8 @@
 import type { GetTentsOutput, TentViewDetailed } from '#lib/types/campground/tent.js';
 import type { MessageViewBasic } from '#lib/types/campground/content.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 
-export default class HTTPTentManager extends HTTPBackendObjectManager {
+export default class HTTPTentManager extends CdsObjectManager {
 	getMany(campsite_id: string, bonfire_id: string) {
 		return this.client.get<GetTentsOutput>({
 			route: 'chat.campground.tent.getTents',

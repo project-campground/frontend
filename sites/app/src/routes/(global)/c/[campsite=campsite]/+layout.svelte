@@ -1,7 +1,6 @@
 <script lang="ts">
-	import HTTPBackendClient from '#lib/api/http/HTTPBackendClient.js';
 	import { getAuth } from '#lib/context/auth/context.svelte.js';
-	import { setAppview } from '#lib/context/api.js';
+	import { setCds } from '#lib/context/api.js';
 	import { MenuPortal, MenuPortalContainer, Portals, setMenuPortal } from '@campground/ui';
 	import type { LayoutProps } from './$types.ts';
 	import { CampsiteContext, CampsiteReference, setCampsiteContext } from './context.svelte.ts';
@@ -10,6 +9,7 @@
 	import { handleWebSocket } from './ws/index.svelte.ts';
 	import { getSession } from '#lib/context/session/context.svelte.js';
 	import { BonfireContext } from './bonfires.svelte.ts';
+	import CdsClient from '#lib/api/cds/CdsClient.js';
 
 	const { children, params }: LayoutProps = $props();
 	const [campsiteId, domain] = $derived(params.campsite.split('@'));
@@ -17,8 +17,8 @@
 	const auth = getAuth();
 	const session = getSession();
 
-	const appview = new HTTPBackendClient(auth, () => domain);
-	setAppview(appview);
+	const appview = new CdsClient(auth, () => domain);
+	setCds(appview);
 
 	const campsiteContext = new CampsiteContext(setBonfire);
 	setCampsiteContext(campsiteContext);

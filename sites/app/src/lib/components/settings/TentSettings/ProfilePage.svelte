@@ -4,16 +4,14 @@
 	import { getSettings } from '../Settings/context.svelte.ts';
 	import { LocaleMessage } from '@campground/locale';
 	import { localeStrings } from '#lib/locale/index.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import type { TentView, TentViewInList } from '#lib/types/campground/tent.js';
 	import { DescriptionLimits, NameLimits } from '#lib/util/limits.js';
-	import { getCampsiteContext } from '../../../../routes/(global)/c/[campsite=campsite]/context.svelte.ts';
 	import { PermissionFlag } from '#lib/util/constants.js';
 	import { getPermissionContext } from '../../../../routes/(global)/c/[campsite=campsite]/permissions.svelte.ts';
 
 	const settings = getSettings<TentViewInList>();
-	const campsiteContext = getCampsiteContext();
-	const appview = getAppview();
+	const appview = getCds();
 
 	const tent: TentViewInList = $derived(settings.value);
 	const permissionContext = getPermissionContext();
@@ -26,7 +24,6 @@
 
 	$effect(() => {
 		if (!form) return;
-
 		settings.setForm(form.getForm());
 	});
 

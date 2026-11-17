@@ -1,9 +1,9 @@
 import type { BonfireViewDetailed } from '#lib/types/campground/bonfires.js';
 import type { BonfireViewInList } from '#lib/types/campground/bonfires.js';
 import type { PermissionViewEmbedded } from '#lib/types/campground/permissions.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 
-export default class HTTPBonfireManager extends HTTPBackendObjectManager {
+export default class HTTPBonfireManager extends CdsObjectManager {
 	public get(campsite_id: string, bonfire_id: string) {
 		return this.client.get<BonfireViewDetailed>({
 			route: 'chat.campground.bonfire.getBonfire',

@@ -1,7 +1,7 @@
 import type { TentMessagesOutput, MessageViewBasic } from '#lib/types/campground/content.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 
-export default class HTTPMessageManager extends HTTPBackendObjectManager {
+export default class HTTPMessageManager extends CdsObjectManager {
 	getMany(tent_id: string, offset: number = 0, limit: number = 50) {
 		return this.client.get<TentMessagesOutput>({
 			route: 'chat.campground.message.getMessages',

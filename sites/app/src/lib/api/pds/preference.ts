@@ -1,7 +1,7 @@
 import type { BlueskyPreference, CampgroundPreference } from '#lib/types/bluesky/preferences.js';
-import HTTPAtprotoObjectManager from './base-atproto.js';
+import PdsObjectManager from '../pds/base-pds.ts';
 
-export default class HTTPPreferenceManager extends HTTPAtprotoObjectManager {
+export default class HTTPPreferenceManager extends PdsObjectManager {
 	public get() {
 		if (!this.client.actorDid) throw new Error('Operation not allowed while unauthenticated');
 

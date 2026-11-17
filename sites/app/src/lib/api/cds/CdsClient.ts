@@ -1,20 +1,19 @@
-import HTTPBonfireManager from './bonfire.js';
-import HTTPCampsiteManager from './campsite.js';
-import HTTPCategoryManager from './category.js';
-import type { RequestConfig } from './HTTPAtprotoClient.js';
-import HTTPInviteManager from './invite.js';
-import HTTPMemberManager from './member.js';
-import HTTPMemberBanManager from './memberBan.js';
-import HTTPMessageManager from './message.js';
-import HTTPPermissionManager from './permission.js';
-import HTTPProfilePostManager from './profilePost.js';
-import HTTPRoleManager from './role.js';
-import HTTPTentManager from './tent.js';
-import type { Me } from '#lib/types/campground/me.js';
-import HTTPProfileManager from './profile.js';
+import HTTPBonfireManager from './bonfire.ts';
+import HTTPCampsiteManager from './campsite.ts';
+import HTTPCategoryManager from './category.ts';
+import type { RequestConfig } from '../pds/PdsClient.ts';
+import HTTPInviteManager from './invite.ts';
+import HTTPMemberManager from './member.ts';
+import HTTPMemberBanManager from './memberBan.ts';
+import HTTPMessageManager from './message.ts';
+import HTTPPermissionManager from './permission.ts';
+import HTTPProfilePostManager from './profilePost.ts';
+import HTTPRoleManager from './role.ts';
+import HTTPTentManager from './tent.ts';
+import HTTPProfileManager from './profile.ts';
 import type { AuthContext } from '../../context/auth/context.svelte.ts';
 
-export default class HTTPBackendClient {
+export default class CdsClient {
 	public profiles = new HTTPProfileManager(this);
 	public profilePosts = new HTTPProfilePostManager(this);
 
@@ -75,6 +74,6 @@ export default class HTTPBackendClient {
 	}
 
 	public static getProxyFromDomain(backendDomain: string) {
-		return `did:web:${backendDomain.replace(':', '%3A')}#campground_appview`;
+		return `did:web:${backendDomain.replace(':', '%3A')}#campground_cds`;
 	}
 }

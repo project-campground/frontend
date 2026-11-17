@@ -1,4 +1,4 @@
-import type HTTPBackendClient from '#lib/api/http/HTTPBackendClient.ts';
+import type CdsClient from '#lib/api/cds/CdsClient.js';
 import type { BonfireViewInList } from '#lib/types/campground/bonfires.js';
 import type {
 	GetTentsOutput,
@@ -52,7 +52,7 @@ export class BonfireContext {
 		campsiteId: string,
 		bonfireId: string,
 		campsiteContext: CampsiteContext,
-		appview: HTTPBackendClient,
+		appview: CdsClient,
 	) {
 		const tents = await appview.tents.getMany(campsiteId, bonfireId);
 		return new BonfireContext(bonfireId, campsiteContext, tents);

@@ -60,10 +60,10 @@
 	} from '@campground/form';
 	import { LocaleMessage, getLocale } from '@campground/locale';
 	import { Group, Section, TextBlock, Accordion, Alert, Para, Debounced } from '@campground/ui';
-	import { defaultPds } from '../../../lib/api/api.config.js';
+	import { defaultPds } from '../../PdsClientnfig.js';
 	import { IconInfoCircleFilled, IconWorldFilled, IconXFilled } from '@tabler/icons-svelte';
 	import { getAuth } from '#lib/context/auth/context.svelte.ts';
-	import HTTPAtprotoClient from '#lib/api/http/HTTPAtprotoClient.js';
+	import HTTPAtprotoClient from '#lib/api/http/PdsClient.ts';
 	import type { DescribedServer } from '#lib/types/atproto/server.js';
 	import XrpcError from '#lib/api/XrpcError.js';
 	import KnownPdsOptions from '../KnownPdsOptions.svelte';
@@ -93,7 +93,7 @@
 	});
 
 	const onSubmit: FormProps['onSubmit'] = async (fields: Record<string, string>) => {
-		const { pds, handle, ...details } = fields as {
+		consPdsClient...details } = fields as {
 			handle: string;
 			email: string;
 			password: string;
@@ -112,7 +112,7 @@
 	};
 </script>
 
-<Form {onSubmit}>
+<PdsClient
 	{#if !(describedServer instanceof Error) && describedServer.inviteCodeRequired}
 		<Section>
 			<FieldControl

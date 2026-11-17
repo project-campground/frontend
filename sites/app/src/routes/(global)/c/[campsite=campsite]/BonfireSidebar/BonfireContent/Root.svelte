@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { TentCategoryViewDetailed, TentCategoryViewInList, TentViewBasic, TentViewInList } from '#lib/types/campground/tent.js';
+	import type { TentCategoryViewInList, TentViewInList } from '#lib/types/campground/tent.js';
 	import { toLookup } from '#lib/util/array.js';
 	import { Divider, Menu, rightClickMenuProps, MenuPortalInstance, Modal, getMenuPortal, rightClickMenu } from '@campground/ui';
 	import { getCampsiteContext } from '../../context.svelte.ts';
@@ -7,7 +7,7 @@
 	import TentList from '../../TentList/Root.svelte';
 	import Wrapper from './Wrapper.svelte';
 	import Skeleton from './Skeleton.svelte';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import PseudoTents from './PseudoTents.svelte';
 	import { TentCreation } from '../../Modals/TentCreation/index.ts';
 	import { localeStrings } from '#lib/locale/index.js';
@@ -52,7 +52,7 @@
 	);
 	const isDefaultBonfire = $derived(bonfire?.bonfire.home ?? false);
 
-	const appview = getAppview();
+	const appview = getCds();
 
 	async function onDropCategoryToBottom(categoryId: string, position: number) {
 		return appview.categories.move(categoryId, { position } as { position: number });

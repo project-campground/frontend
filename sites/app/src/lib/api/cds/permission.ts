@@ -3,7 +3,7 @@ import type {
 	PermissionViewDetailed,
 } from '#lib/types/campground/permissions.js';
 import type { PermissionView } from '#lib/types/campground/permissions.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 import HTTPRoleManager from './role.ts';
 
 type OutputView<T extends PermissionView> = Omit<T, 'permissions'> & { permissions: string };
@@ -19,7 +19,7 @@ export interface PermissionTargetQueries {
 }
 export interface PermissionQueries extends PermissionLocationQueries, PermissionTargetQueries {}
 
-export default class HTTPPermissionManager extends HTTPBackendObjectManager {
+export default class HTTPPermissionManager extends CdsObjectManager {
 	public static createResponseView<T extends PermissionView>({
 		permissions,
 		...view

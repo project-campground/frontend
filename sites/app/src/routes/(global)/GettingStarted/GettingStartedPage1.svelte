@@ -28,7 +28,10 @@
 
 {#snippet themePreview()}
 	<Card.Root level="subtle">
-		<Card.Content gap="sm">
+		<Card.Content
+			gap="sm"
+			overflow="visible"
+		>
 			<Para level="h2">
 				{loremIpsum.sm}
 			</Para>

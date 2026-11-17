@@ -27,11 +27,11 @@
 	import { defineMessages } from '@formatjs/svelte-intl';
 	import BasicPostEditor from '#lib/components/editor/BasicPostEditor.svelte';
 	import { getAuth } from '#lib/context/auth/context.svelte.js';
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import { User } from '#lib/components/users/index.js';
 
 	const session = getAuth();
-	const appview = getAppview();
+	const appview = getCds();
 
 	function updatePost(content: string) {
 		beingEdited = false;

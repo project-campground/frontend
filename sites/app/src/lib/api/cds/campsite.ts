@@ -1,12 +1,12 @@
 import type { CampsiteViewBasic, CampsiteViewDetailed } from '#lib/types/campground/campsites.js';
 import type { RoleView } from '#lib/types/campground/roles.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 
 type CampsiteViewDetailedOutput = Omit<CampsiteViewDetailed, 'roles'> & {
 	roles: Array<RoleView & { permissions: number }>;
 };
 
-export default class HTTPCampsiteManager extends HTTPBackendObjectManager {
+export default class HTTPCampsiteManager extends CdsObjectManager {
 	private static getResponseBody({
 		roles,
 		...view

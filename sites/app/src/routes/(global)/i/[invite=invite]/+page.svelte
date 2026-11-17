@@ -1,27 +1,26 @@
 <script lang="ts">
-	import { FlexCenter, Loading, Card } from '@campground/ui';
+	import { Card } from '@campground/ui';
 	import type { PageProps } from './$types.ts';
 	import ErrorPlaceholder from '#lib/components/ErrorPlaceholder.svelte';
 	import InvitePage from './InvitePage.svelte';
-	import HTTPBackendClient from '#lib/api/http/HTTPBackendClient.js';
-	import { getAuth } from '#lib/context/auth/context.svelte.ts';
-	import { setAppview } from '#lib/context/api.js';
+	import CdsClient from '#lib/api/cds/CdsClient.js';
+	import { getAuth } from '#lib/context/auth/context.svelte.js';
+	import { setCds } from '#lib/context/api.js';
 	import InvitePageSkeleton from './InvitePageSkeleton.svelte';
 
 	const { params }: PageProps = $props();
 	const [id, domain] = $derived(params.invite.split('@'));
 
 	const session = getAuth();
-	const appview = new HTTPBackendClient(session, () => domain);
+	const cds = new CdsClient(session, () => domain);
 
-	setAppview(appview);
+	setCds(cds);
 </script>
 
 <div class="page">
 	<div class="card">
 		<Card.Root size="lg" overflow="visible">
 			<Card.Content gap="xl" flex={1} overflow="visible">
-				
 				<svelte:boundary>
 					{#snippet pending()}
 					<InvitePageSkeleton />

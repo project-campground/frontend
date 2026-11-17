@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { getAppview } from '#lib/context/api.js';
-
 	import {
 		Form,
 		FieldControl,
@@ -14,8 +12,9 @@
 	import { Dialog, Section, Stack, Group, getModal } from '@campground/ui';
 	import { getCampsiteContext } from '../../context.svelte.js';
 	import { localeStrings } from '#lib/locale/index.js';
+	import { getCds } from '#lib/context/api.js';
 
-	const appview = getAppview();
+	const appview = getCds();
 	const campsiteContext = getCampsiteContext();
 	const campsite = $derived(campsiteContext.campsite!);
 	const modal = getModal();

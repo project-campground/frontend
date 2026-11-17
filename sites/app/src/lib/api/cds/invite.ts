@@ -3,9 +3,9 @@ import type {
 	CampsiteInviteViewBasic,
 	CampsiteInviteViewDetailed,
 } from '#lib/types/campground/invites.js';
-import HTTPBackendObjectManager from './base-backend.js';
+import CdsObjectManager from './base-backend.js';
 
-export default class HTTPInviteManager extends HTTPBackendObjectManager {
+export default class HTTPInviteManager extends CdsObjectManager {
 	get(invite_id: string) {
 		return this.client.get<CampsiteInviteViewDetailed>({
 			route: 'chat.campground.invite.getInvite',

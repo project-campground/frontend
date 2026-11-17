@@ -3,8 +3,7 @@
 	import TentWrapper from '../../TentWrapper.svelte';
 	import type { TentViewBasic } from '#lib/types/campground/tent.js';
 	import { IconHash } from '@tabler/icons-svelte';
-	import { getAppview } from '#lib/context/api.js';
-	import { getCampsiteContext } from '../../../context.svelte.ts';
+	import { getCds } from '#lib/context/api.js';
 	import { filter } from 'rxjs';
 	import type { WSMessageTypeToPayload } from '#lib/api/ws/types.js';
 	import {
@@ -19,12 +18,13 @@
 	import TentMessageList from './TentMessageList.svelte';
 	import type { TentMessagesOutput } from '#lib/types/campground/content.js';
 	import { MessageEditor } from '#lib/components/index.js';
+	import { getCampsiteContext } from '../../../context.svelte.ts';
 
 	const { tent }: { tent: TentViewBasic } = $props();
 
 	const campsiteContext = getCampsiteContext();
 	const campsite = $derived(campsiteContext.campsite!);
-	const appview = getAppview();
+	const appview = getCds();
 
 	async function createMessage(content: string) {
 		const createdMessageKey = uuid();

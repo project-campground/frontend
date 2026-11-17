@@ -7,7 +7,7 @@ import type {
 	CampgroundPreferenceNav,
 	PreferenceNavbarItemAny,
 } from '#lib/types/bluesky/preferences.js';
-import type HTTPAtprotoClient from '../http/HTTPAtprotoClient.js';
+import type PdsClient from '../pds/PdsClient.ts';
 
 export interface CampgroundPreferences {
 	locale?: Omit<CampgroundPreferenceLocale, '$type'>;
@@ -35,7 +35,7 @@ export default class PreferenceManager {
 		this.session = session;
 	}
 
-	private get _http(): HTTPAtprotoClient {
+	private get _http(): PdsClient {
 		return this.session.atproto;
 	}
 	private get _isAuthenticated(): boolean {

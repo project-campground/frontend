@@ -13,7 +13,7 @@
 </script>
 
 <script lang="ts">
-	import { getAppview } from '#lib/context/api.js';
+	import { getCds } from '#lib/context/api.js';
 	import type { TentType } from '#lib/types/campground/tent.js';
 
 	import {
@@ -26,14 +26,14 @@
 		TextField,
 	} from '@campground/form';
 	import { LocaleMessage } from '@campground/locale';
-	import { Dialog, Section, Grid, Stack, Modal, getModal } from '@campground/ui';
+	import { Dialog, Section, Grid, Stack, getModal } from '@campground/ui';
 	import { defineMessages } from '@formatjs/svelte-intl';
 	import { IconHash, IconListDetailsFilled, IconTent } from '@tabler/icons-svelte';
 	import { getCampsiteContext } from '../../context.svelte.ts';
 	import { localeStrings } from '#lib/locale/index.js';
 
 	let what: 'tent' | 'category' = $state('tent');
-	const appview = getAppview();
+	const appview = getCds();
 	const campsiteContext = getCampsiteContext();
 	const modal = getModal();
 	const campsite = $derived(campsiteContext.campsite);
@@ -42,7 +42,7 @@
 	async function onSubmit({ what, ...content }: Record<string, unknown>) {
 		modal.closeModal();
 
-		return what === 'category' ?
+		return what == 'category' ?
 				createCategory(content as { name: string; description: string })
 			:	createTent(content as { name: string; description: string; type: TentType });
 	}

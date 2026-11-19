@@ -1,21 +1,22 @@
 import type { TentViewBasic } from '#lib/types/campground/tent.js';
 import { PermissionFlag } from '#lib/util/constants.js';
 
+export type Prefix = 'chat.campground.tent.' | 'chat.campground.tent.';
 export type PseudoTentType = 'bulletin' | 'members';
 
 export interface PseudoTentViewBasic extends Omit<
 	TentViewBasic,
-	'campsiteId' | 'bonfireId' | 'categoryId' | 'name' | 'type' | 'position'
+	'id' | 'campsiteId' | 'bonfireId' | 'parentId' | 'name' | 'type' | 'position'
 > {
+	id: PseudoTentType;
 	requiresAnyPermission?: bigint;
-	type: PseudoTentType;
+	type: `${Prefix}${PseudoTentType}`;
 }
 export const pseudoTentList: PseudoTentViewBasic[] = [
-	{ id: 'bulletin', type: 'bulletin', viewType: 0, description: '' },
+	{ id: 'bulletin', type: 'chat.campground.tent.bulletin', description: '' },
 	{
 		id: 'members',
-		type: 'members',
-		viewType: 0,
+		type: 'chat.campground.tent.members',
 		description: '',
 		requiresAnyPermission:
 			PermissionFlag.BanMembers

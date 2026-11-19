@@ -19,7 +19,7 @@
 
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { getAuth } from '#lib/context/auth/context.svelte.ts';
+	import { getAuth } from '#lib/context/auth/context.svelte.js';
 	import {
 		Form,
 		FieldControl,
@@ -36,6 +36,7 @@
 	import { defineMessages } from '@formatjs/svelte-intl';
 	import { IconInfoCircleFilled } from '@tabler/icons-svelte';
 	import { localeStrings } from '#lib/locale/index.js';
+	import ProfileAvatar from '#lib/components/pages/ProfileAvatar.svelte';
 
 	const session = getAuth();
 
@@ -182,12 +183,13 @@
 								/>
 							</TextBlock>
 						</Stack>
-						<Avatar
+						<ProfileAvatar
+							id={'?'}
 							src={avatar ?? undefined}
 							size="md"
 						>
-							{name[0]}
-						</Avatar>
+							{(name ?? '?')[0]}
+						</ProfileAvatar>
 					</div>
 				</Card.Overflow>
 			</Card.Root>

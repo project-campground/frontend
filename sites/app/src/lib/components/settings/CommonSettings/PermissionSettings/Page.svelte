@@ -50,9 +50,6 @@
 			data,
 		);
 	}
-	$effect(() => {
-		console.log('Permission list', $state.snapshot([...context.permissions]));
-	});
 </script>
 
 <Card.Root

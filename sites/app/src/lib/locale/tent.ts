@@ -15,6 +15,7 @@ export const appTentMessages = defineMessages({
 	delete: { id: 'app.tents.delete', defaultMessage: 'Delete tent' },
 	settings: { id: 'app.tents.settings', defaultMessage: 'Tent settings' },
 	text: { id: 'app.tents.text', defaultMessage: 'Text' },
+	category: { id: 'app.tents.category', defaultMessage: 'Category' },
 	bulletin: { id: 'app.tents.bulletin', defaultMessage: 'Bulletin Board' },
 	members: { id: 'app.tents.members', defaultMessage: 'Members' },
 });

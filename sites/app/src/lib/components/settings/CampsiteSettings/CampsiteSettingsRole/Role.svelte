@@ -15,8 +15,6 @@
 	import type { RoleView } from '#lib/types/campground/roles.js';
 	import {
 		Button,
-		draggable,
-		droppable,
 		getMenuPortal,
 		GradientText,
 		Menu,

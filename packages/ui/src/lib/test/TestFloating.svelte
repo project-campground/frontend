@@ -17,6 +17,8 @@
 		Card,
 		Toast,
 		getToastPortal,
+		DragAndDropContext,
+		setDragAndDrop,
 	} from '#lib/index.js';
 	import {
 		hoverAction,
@@ -27,8 +29,8 @@
 	} from '#lib/floating/attachments.js';
 	import type { Snippet } from 'svelte';
 	import type { Placement } from '@floating-ui/dom';
-	import { draggable, droppable } from '#lib/attachments/draggable.js';
 	import { colors } from './values.ts';
+	import type DropValue from '#lib/contexts/draggable/value.ts';
 
 	const menuPortal = getMenuPortal();
 	const toastPortal = getToastPortal();
@@ -49,10 +51,11 @@
 		menuInstance = menuPortal.add(menu, ev.currentTarget);
 	}
 
-	let drop: { draggedId: string, droppedOnId: string, groups: string[] } | null = $state(null);
+	let drop: DropValue<any> | null = $state(null);
 
-	const onDrop = (draggedId: string, droppedOnId: string, groups: string[]) => drop = { draggedId, droppedOnId, groups };
+	const dragAndDrop = new DragAndDropContext('example', (value) => (console.log('Drop', drop), drop = value));
 
+	setDragAndDrop(dragAndDrop);
 </script>
 
 {#snippet regularTooltip(instance: MenuPortalInstance)}
@@ -145,20 +148,22 @@
 		Dragging
 	{/snippet}
 	<Stack gap={2}>
-		<Para>Drop info: {JSON.stringify(drop, undefined, 4)}</Para>
+		{const dragState = $derived({ dragging: dragAndDrop.dragging, over: dragAndDrop.over })}
+		<Para>Dragging state: {JSON.stringify(dragState, undefined, 4)}</Para>
+		<Para>Dropped state: {JSON.stringify(drop, undefined, 4)}</Para>
 		<Stack>
 			<Group>
-				<Card.Root {@attach droppable({ id: 'drop1', onDrop, disallowIds: ['drag1'] })}>
+				<Card.Root {@attach dragAndDrop.droppable({ id: 'drop1' })}>
 					<Card.Content>
-						Drop here (drag 1 is disallowed)
+						Drop here (drop1)
 						<span class="over">
 							<Chip color="primary">Draggable over</Chip>
 						</span>
 					</Card.Content>
 				</Card.Root>
-				<Card.Root {@attach droppable({ id: 'drop2', onDrop, acceptGroups: ['group1', 'group2'] })}>
+				<Card.Root {@attach dragAndDrop.droppable({ id: 'drop2', disallow: ['drag3', 'drag4'] })}>
 					<Card.Content>
-						Or drop here (only group1 and group2 are allowed)
+						Or drop here (drop2, disallows drag3 and drag4)
 						<span class="over">
 							<Chip color="primary">Draggable over</Chip>
 						</span>
@@ -166,24 +171,24 @@
 				</Card.Root>
 			</Group>
 			<Group>
-				<Card.Root {@attach draggable({ id: 'drag1', groups: ['group1'] })}>
+				<Card.Root {@attach dragAndDrop.draggable({ id: 'drag1' })}>
 					<Card.Content>
-						Drag 1 (and group 1)
+						Drag 1
 					</Card.Content>
 				</Card.Root>
-				<Card.Root {@attach draggable({ id: 'drag2', groups: ['group1'] })}>
+				<Card.Root {@attach dragAndDrop.draggable({ id: 'drag2' })}>
 					<Card.Content>
-						Drag 2 (and group 1)
+						Drag 2
 					</Card.Content>
 				</Card.Root>
-				<Card.Root {@attach draggable({ id: 'drag3', groups: ['group2'] })}>
+				<Card.Root {@attach dragAndDrop.draggable({ id: 'drag3' })}>
 					<Card.Content>
-						Drag 3 (and group 2)
+						Drag 3
 					</Card.Content>
 				</Card.Root>
-				<Card.Root {@attach draggable({ id: 'drag4', groups: ['group3'] })}>
+				<Card.Root {@attach dragAndDrop.draggable({ id: 'drag4' })}>
 					<Card.Content>
-						Drag 4 (and group 3), which is also clickable
+						Drag 4, which is also clickable
 					</Card.Content>
 					<Card.Click onclick={() => console.log('Clicked drag 4')}>
 
@@ -246,7 +251,7 @@
 		opacity: 0;
 		transition: opacity $transition-time-md;
 	}
-	:global([data-droppable-over]) .over {
+	:global([data-droppable-over='true']) .over {
 		opacity: 100%;
 	}
 </style>

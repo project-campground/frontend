@@ -1,64 +1,56 @@
 <script lang="ts">
-	import type { TentCategoryViewInList, TentViewInList } from '#lib/types/campground/tent.js';
-	import { toLookup } from '#lib/util/array.js';
-	import { Divider, Menu, rightClickMenuProps, MenuPortalInstance, Modal, getMenuPortal, rightClickMenu } from '@campground/ui';
+	import {
+		Divider,
+		Menu,
+		rightClickMenuProps,
+		MenuPortalInstance,
+		Modal,
+		getMenuPortal,
+		rightClickMenu,
+		DragAndDropContext,
+		setDragAndDrop,
+	} from '@campground/ui';
 	import { getCampsiteContext } from '../../context.svelte.ts';
-	import TentCategory from '../../CategoryList/Category.svelte';
 	import TentList from '../../TentList/Root.svelte';
 	import Wrapper from './Wrapper.svelte';
 	import Skeleton from './Skeleton.svelte';
-	import { getCds } from '#lib/context/api.js';
 	import PseudoTents from './PseudoTents.svelte';
 	import { TentCreation } from '../../Modals/TentCreation/index.ts';
 	import { localeStrings } from '#lib/locale/index.js';
 	import { IconPlus } from '@tabler/icons-svelte';
 	import { LocaleMessage } from '@campground/locale';
-	import { ContentMover } from '#lib/components/index.js';
+	import { getCds } from '#lib/context/api.js';
 
 	const campsiteContext = getCampsiteContext();
 	const bonfire = $derived(campsiteContext.openBonfire);
 	const campsiteReference = $derived(campsiteContext.campsiteReference);
 	const domain = $derived(campsiteReference!.domain);
 
-	const categoryList = $derived(
-		Object.entries(toLookup(bonfire?.tents ?? [], (tent) => tent.categoryId ?? '')).map(
-			([categoryId, tents]) => {
-				const category =
-					categoryId ? (bonfire?.categories.find((x) => x.id === categoryId) ?? null) : null;
-
-				return { category, tents };
-			},
-		),
+	const tentList = $derived(
+		(bonfire?.tents ?? []).map((tent) => ({
+			...tent,
+			descendants: bonfire?.tents.filter((sub) => sub.parentId === tent.id) ?? [],
+		})),
 	);
-	const emptyCategories = $derived(
-		bonfire?.categories
-			.filter((category) => !bonfire?.tents.some((tent) => tent.categoryId === category.id))
-			.map((x) => ({ category: x, tents: [] })) ?? [],
-	);
-	const nonCategorizedTents = $derived(
-		categoryList
-			.filter((x) => !x.category)
-			.flatMap((x) => x.tents)
-			.sort((a, b) => a.position - b.position),
-	);
-	const categorizedTents = $derived(
-		categoryList
-			.filter((x) => x.category)
-			.concat(emptyCategories)
-			.sort((a, b) => a.category!.position - b.category!.position) as {
-			category: TentCategoryViewInList;
-			tents: TentViewInList[];
-		}[],
-	);
+	const topTentList = $derived(tentList.filter((tent) => !tent.parentId));
 	const isDefaultBonfire = $derived(bonfire?.bonfire.home ?? false);
 
-	const appview = getCds();
+	const cds = getCds();
+	const menuPortal = getMenuPortal();
 
-	async function onDropCategoryToBottom(categoryId: string, position: number) {
-		return appview.categories.move(categoryId, { position } as { position: number });
+	async function onMove(draggedId: string, droppedOnId: string, parentId: string | undefined) {
+		const droppedOn = draggedId ? tentList.find((x) => x.id === droppedOnId) : null;
+		const lastInParent = tentList.filter((x) => x.parentId === parentId).slice(-1)[0]?.position ?? -1;
+		const position = droppedOn?.position ?? (lastInParent + 1);
+
+		return cds.tents.move(draggedId, {
+			parentId: parentId ?? "",
+			position,
+		});
 	}
 
-	const menuPortal = getMenuPortal();
+	const dragAndDrop = new DragAndDropContext<{ parentId: string | undefined }>('tent', (drop) => onMove(drop.draggedId!, drop.droppedOn, drop.payload?.parentId));
+	setDragAndDrop(dragAndDrop);
 </script>
 
 {#snippet channelCreationModal(instance: MenuPortalInstance)}
@@ -79,34 +71,21 @@
 	</Menu.Root>
 {/snippet}
 {#if campsiteReference && bonfire}
+	{let movingTent = $state(null as string | null)}
 	<Wrapper
+		data-moving-item={movingTent}
 		{@attach rightClickMenu(menuPortal, emptyPlaceRightClick)}
+		data-dragging={!!dragAndDrop.dragging}
 	>
 		{#if isDefaultBonfire}
 			<PseudoTents />
 			<Divider />
 		{/if}
 		<TentList
-			categoryId={null}
-			tents={nonCategorizedTents}
+			parentId={null}
+			tents={tentList}
+			descendantTents={topTentList}
 			{domain}
-		/>
-		{#each categorizedTents as { category, tents } (category.id)}
-			<TentCategory {category}>
-				<TentList
-					categoryId={category.id}
-					{tents}
-					{domain}
-				/>
-			</TentCategory>
-		{/each}
-		{const bottomCategories = categorizedTents.slice(-1)}
-		<ContentMover.Discrete
-			id="0"
-			disallowIds={bottomCategories.map((x) => x.category.id)}
-			onDrop={async (categoryId) =>
-				onDropCategoryToBottom(categoryId, (bottomCategories[0].category.position ?? -1) + 1)}
-			acceptGroups={['category']}
 		/>
 	</Wrapper>
 {:else}

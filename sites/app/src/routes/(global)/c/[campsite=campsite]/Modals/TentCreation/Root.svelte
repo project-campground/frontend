@@ -9,7 +9,6 @@
 			description: "The type of the tent's content",
 		},
 	});
-	const typeToInteger: Record<TentType, number> = { text: 0 };
 </script>
 
 <script lang="ts">
@@ -28,45 +27,28 @@
 	import { LocaleMessage } from '@campground/locale';
 	import { Dialog, Section, Grid, Stack, getModal } from '@campground/ui';
 	import { defineMessages } from '@formatjs/svelte-intl';
-	import { IconHash, IconListDetailsFilled, IconTent } from '@tabler/icons-svelte';
+	import { IconHash, IconListTree } from '@tabler/icons-svelte';
 	import { getCampsiteContext } from '../../context.svelte.ts';
 	import { localeStrings } from '#lib/locale/index.js';
 
-	let what: 'tent' | 'category' = $state('tent');
 	const appview = getCds();
 	const campsiteContext = getCampsiteContext();
 	const modal = getModal();
 	const campsite = $derived(campsiteContext.campsite);
 	const openBonfire = $derived(campsiteContext.openBonfire);
 
-	async function onSubmit({ what, ...content }: Record<string, unknown>) {
+	async function onSubmit({ ...content }: Record<string, unknown>) {
 		modal.closeModal();
 
-		return what == 'category' ?
-				createCategory(content as { name: string; description: string })
-			:	createTent(content as { name: string; description: string; type: TentType });
+		return createTent(content as { name: string; description: string; type: TentType });
 	}
-	async function createCategory(value: { name: string; description: string }) {
-		return appview.categories.create(campsite!.id, openBonfire!.id, {
-			...value,
-			position: (openBonfire!.categories.slice(-1)[0]?.position ?? 0) + 1,
-		});
-	}
-	async function createTent({
-		type,
-		...value
-	}: {
-		name: string;
-		description: string;
-		type: TentType;
-	}) {
+	async function createTent(value: { name: string; description: string; type: TentType }) {
 		const tentPositionNearby =
-			openBonfire?.tents.filter((x) => !x.categoryId).map((x) => x.position) ?? [];
+			openBonfire?.tents.filter((x) => !x.parentId).map((x) => x.position) ?? [];
 		const bottomTentPosition = tentPositionNearby.length ? Math.max(...tentPositionNearby) : -1;
 
 		return appview.tents.create(campsite!.id, openBonfire!.id, {
 			...value,
-			type: typeToInteger[type],
 			position: bottomTentPosition + 1,
 		});
 	}
@@ -79,37 +61,6 @@
 	<Form {onSubmit}>
 		<Dialog.Content>
 			<Stack gap={2}>
-				<Section>
-					<FieldControl
-						key="what"
-						bind:value={what}
-						defaultValue="tent"
-					>
-						<RadioField.List>
-							<Grid.Root
-								columns={2}
-								gap={0.5}
-							>
-								<Grid.Cell>
-									<RadioField.Card value="tent">
-										{#snippet header()}
-											<IconTent />
-											Tent
-										{/snippet}
-									</RadioField.Card>
-								</Grid.Cell>
-								<Grid.Cell>
-									<RadioField.Card value="category">
-										{#snippet header()}
-											<IconListDetailsFilled />
-											Category
-										{/snippet}
-									</RadioField.Card>
-								</Grid.Cell>
-							</Grid.Root>
-						</RadioField.List>
-					</FieldControl>
-				</Section>
 				<Section>
 					<FieldControl
 						key="name"
@@ -137,30 +88,34 @@
 					</FieldControl>
 				</Section>
 				<Section>
-					{#if what === 'tent'}
-						<FieldControl
-							key="type"
-							defaultValue="text"
-							required
-						>
-							<FieldLabel>
-								<LocaleMessage {...messages.type} />
-							</FieldLabel>
-							<RadioField.List>
-								<Grid.Root
-									columns={3}
-									gap={0.5}
-								>
-									<Grid.Cell>
-										<RadioField.Button value="text">
-											<IconHash />
-											<LocaleMessage {...localeStrings.tents.text} />
-										</RadioField.Button>
-									</Grid.Cell>
-								</Grid.Root>
-							</RadioField.List>
-						</FieldControl>
-					{/if}
+					<FieldControl
+						key="type"
+						defaultValue="chat.campground.tent.text"
+						required
+					>
+						<FieldLabel>
+							<LocaleMessage {...messages.type} />
+						</FieldLabel>
+						<RadioField.List>
+							<Grid.Root
+								columns={3}
+								gap={0.5}
+							>
+								<Grid.Cell>
+									<RadioField.Button value="chat.campground.tent.text">
+										<IconHash />
+										<LocaleMessage {...localeStrings.tents.text} />
+									</RadioField.Button>
+								</Grid.Cell>
+								<Grid.Cell>
+									<RadioField.Button value="chat.campground.tent.category">
+										<IconListTree />
+										<LocaleMessage {...localeStrings.tents.category} />
+									</RadioField.Button>
+								</Grid.Cell>
+							</Grid.Root>
+						</RadioField.List>
+					</FieldControl>
 				</Section>
 			</Stack>
 		</Dialog.Content>

@@ -9,6 +9,12 @@
 	text-decoration: none;
 	box-sizing: border-box;
 
+	--ContentMover-background: var(--primary-glowFirst), var(--primary-glowSecond);
+
+	&[data-type='add'] {
+		--ContentMover-background: var(--success-glowFirst), var(--success-glowSecond);
+	}
+
 	&::before {
 		position: absolute;
 		content: '';
@@ -26,6 +32,6 @@
 	}
 
 	&[data-droppable-over]:not([data-droppable-over='none'])::before {
-		background: linear-gradient(to right, var(--primary-glowFirst), var(--primary-glowSecond));
+		background: linear-gradient(to right, var(--ContentMover-background));
 	}
 }

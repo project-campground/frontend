@@ -28,7 +28,7 @@
 					<LocaleMessage {...localeStrings.permissions.management} />
 				{/snippet}
 				<Stack gap={1}>
-					{#if (queries as { bonfire_id?: string }).bonfire_id}
+					{#if (queries as { bonfireId?: string }).bonfireId}
 						<FlagField.Tristate position={PermissionPosition.ManageBonfires}>
 							{#snippet header()}
 								<LocaleMessage {...localeStrings.permissions.manageBonfires.title} />

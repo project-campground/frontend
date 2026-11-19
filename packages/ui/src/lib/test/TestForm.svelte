@@ -15,6 +15,7 @@
 		Svg,
 		type ComponentColorAll,
 		Pick,
+		PlaceholderArea,
 	} from '#lib/index.js';
 	import { IconMoonFilled, IconSunFilled } from '@tabler/icons-svelte';
 	import { colors, sizes } from './values.js';
@@ -49,6 +50,23 @@
 {#snippet selectRenderer(value: Select.Value | null | undefined)}
 	Value: {JSON.stringify({ value })}
 {/snippet}
+
+<Section headerLevel={1}>
+	{#snippet header()}
+		PlaceholderArea
+	{/snippet}
+	<Stack>
+		{let placeholderHide = $state(false)}
+		<Switch bind:value={placeholderHide} />
+		<Group>
+			{#each sizes as size (size)}
+				<PlaceholderArea {size} hide={placeholderHide}>
+					{size}
+				</PlaceholderArea>
+			{/each}
+		</Group>
+	</Stack>
+</Section>
 
 <Section headerLevel={1}>
 	{#snippet header()}

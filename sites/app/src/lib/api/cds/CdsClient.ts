@@ -1,6 +1,5 @@
 import HTTPBonfireManager from './bonfire.ts';
 import HTTPCampsiteManager from './campsite.ts';
-import HTTPCategoryManager from './category.ts';
 import type { RequestConfig } from '../pds/PdsClient.ts';
 import HTTPInviteManager from './invite.ts';
 import HTTPMemberManager from './member.ts';
@@ -25,7 +24,6 @@ export default class CdsClient {
 	public invites = new HTTPInviteManager(this);
 
 	public bonfires = new HTTPBonfireManager(this);
-	public categories = new HTTPCategoryManager(this);
 	public tents = new HTTPTentManager(this);
 
 	public permissions = new HTTPPermissionManager(this);

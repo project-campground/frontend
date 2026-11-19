@@ -44,7 +44,6 @@
 				<Skeleton>
 					<TentIcon
 						type="text"
-						viewType={0}
 					/>
 				</Skeleton>
 			{/snippet}

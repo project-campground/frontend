@@ -6,6 +6,7 @@
 </script>
 
 <Button
+	fullWidth
 	color="neutral"
 	variant={active ? 'selected' : 'plain'}
 	justify="start"

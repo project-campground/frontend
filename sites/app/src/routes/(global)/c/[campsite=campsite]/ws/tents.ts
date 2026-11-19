@@ -1,87 +1,49 @@
 import type { CampsiteContext } from '../context.svelte.ts';
-import type { TentCategoryViewDetailed, TentViewBasic } from '#lib/types/campground/tent.js';
+import type { TentViewBasic, TentViewInList } from '#lib/types/campground/tent.js';
 import type { WebSocketMessageHandlers } from './types.ts';
-import { findItemInOutput, makeRoomForItems } from './util.svelte.ts';
-
-function createBonfireItemEventHandler<
-	T extends { id: string; bonfireId: string; position: number },
->(name: 'Tent' | 'Category', propName: 'tents' | 'categories') {
-	return {
-		[`${name}Created`](payload: T, context: CampsiteContext) {
-			// To not wrongfully populate bonfire
-			if (payload.bonfireId !== context.openBonfire?.bonfireId) return;
-
-			context.openBonfire?.[propName].push(
-				payload as unknown as TentCategoryViewDetailed & TentViewBasic,
-			);
-		},
-		[`${name}Updated`](payload: T, context: CampsiteContext) {
-			const updatedTent = context.openBonfire?.[propName].find((x) => x.id === payload.id);
-
-			if (!updatedTent) return;
-
-			Object.assign(updatedTent, payload);
-		},
-		[`${name}Deleted`](payload: T, context: CampsiteContext) {
-			if (!context.openBonfire) return;
-
-			context.openBonfire[propName] = (context.openBonfire?.[propName].filter(
-				(x) => x.id !== payload.id,
-			) ?? []) as TentViewBasic[] & TentCategoryViewDetailed[];
-		},
-	};
-}
+import { makeRoomForItems } from './util.svelte.ts';
 
 export const tentMessageHandlers: Partial<WebSocketMessageHandlers> = {
-	CategoryMoved(payload, context) {
-		const [categoryIndex, existingCategory] = findItemInOutput(context, 'categories', payload.id);
+	TentCreated(payload: TentViewBasic, context: CampsiteContext) {
+		// To not wrongfully populate bonfire
+		if (payload.bonfireId !== context.openBonfire?.id) return;
 
-		// Got moved into the tent
-		// FIXME Add tents that exist within category
-		if (!existingCategory && payload.bonfireId === context.openBonfire?.bonfireId)
-			return context.openBonfire?.categories.push(payload);
-		// In different bonfire
-		else if (!existingCategory) return;
-		// Moved out of bonfire
-		else if (payload.bonfireId !== context.openBonfire?.bonfireId) {
-			// Tents won't be displayed most likely, but there is no reason to keep them in memory either
-			context.openBonfire!.tents = context.openBonfire!.tents.filter(
-				(x) => x.categoryId === payload.id,
-			);
+		context.openBonfire?.tents.push({ ...payload, permissions: [] } as TentViewInList);
+	},
+	TentUpdated(payload: TentViewBasic, context: CampsiteContext) {
+		const updatedTent = context.openBonfire?.tents.find((x) => x.id === payload.id);
 
-			return context.openBonfire!.categories.splice(categoryIndex, 1);
-		}
+		if (!updatedTent) return;
 
-		// Move around categories
-		Object.assign(existingCategory, payload);
+		Object.assign(updatedTent, payload);
+	},
+	TentDeleted(payload: TentViewBasic, context: CampsiteContext) {
+		if (!context.openBonfire) return;
 
-		return (context.openBonfire.categories = makeRoomForItems(
-			payload,
-			context.openBonfire!.categories,
-		));
+		const tentPos = context.openBonfire.tents.findIndex((x) => x.id === payload.id);
+
+		if (tentPos < 0) return;
+
+		context.openBonfire.tents.splice(tentPos, 1);
 	},
 	TentMoved(payload, context) {
-		const [tentIndex, existingTent] = findItemInOutput<TentViewBasic>(context, 'tents', payload.id);
+		const tentIndex = context.openBonfire?.tents.findIndex((tent) => tent.id === payload.id) ?? -1;
+		const existingTent = tentIndex < 0 ? null : context.openBonfire!.tents[tentIndex]!;
 
 		// Got moved into the tent
-		if (!existingTent && payload.bonfireId === context.openBonfire?.bonfireId)
-			return context.openBonfire?.tents.push(payload);
+		if (!existingTent && payload.bonfireId === context.openBonfire?.id)
+			return context.openBonfire?.tents.push({ ...payload, permissions: [] });
 		// In different bonfire
 		else if (!existingTent) return;
 		// Moved out of bonfire
-		else if (payload.bonfireId !== context.openBonfire?.bonfireId)
+		else if (payload.bonfireId !== context.openBonfire?.id)
 			return context.openBonfire!.tents.splice(tentIndex, 1);
-		// Changed categories, so we possibly need to recalculate permissions
-		else if (
-			payload.categoryId !== existingTent.categoryId
-			&& context.openBonfire.tentToPermissions[payload.id]
-		)
-			context.openBonfire.recacheTentPermissions(payload.id, payload.categoryId);
 
-		Object.assign(existingTent, { categoryId: null }, payload);
+		Object.assign(existingTent, { parentId: null }, payload);
 
-		return (context.openBonfire.tents = makeRoomForItems(payload, context.openBonfire!.tents));
+		return (context.openBonfire.tents = makeRoomForItems(
+			{ ...payload, permissions: [] },
+			context.openBonfire!.tents,
+		));
 	},
-	...createBonfireItemEventHandler('Tent', 'tents'),
-	...createBonfireItemEventHandler('Category', 'categories'),
 };

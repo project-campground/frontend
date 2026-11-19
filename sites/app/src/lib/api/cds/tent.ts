@@ -1,10 +1,13 @@
-import type { GetTentsOutput, TentViewDetailed } from '#lib/types/campground/tent.js';
-import type { MessageViewBasic } from '#lib/types/campground/content.js';
+import type {
+	TentViewBasic,
+	TentViewDetailed,
+	TentViewInList,
+} from '#lib/types/campground/tent.js';
 import CdsObjectManager from './base-backend.js';
 
 export default class HTTPTentManager extends CdsObjectManager {
 	getMany(campsite_id: string, bonfire_id: string) {
-		return this.client.get<GetTentsOutput>({
+		return this.client.get<TentViewInList[]>({
 			route: 'chat.campground.tent.getTents',
 			queries: { campsite_id, bonfire_id },
 		});
@@ -20,16 +23,16 @@ export default class HTTPTentManager extends CdsObjectManager {
 	create(
 		campsite_id: string,
 		bonfire_id: string,
-		body: { type: number; name: string; description: string; position: number },
+		body: { type: string; name: string; description: string; position: number },
 	) {
 		return this.client.post<TentViewDetailed>({
 			route: 'chat.campground.tent.createTent',
 			queries: { campsite_id, bonfire_id },
-			body: { viewType: 0, ...body },
+			body,
 		});
 	}
 
-	update(tent_id: string, body: { name?: string; description?: string; viewType?: number }) {
+	update(tent_id: string, body: { name?: string; description?: string }) {
 		return this.client.post<TentViewDetailed>({
 			route: 'chat.campground.tent.updateTent',
 			queries: { tent_id },
@@ -41,7 +44,7 @@ export default class HTTPTentManager extends CdsObjectManager {
 		tent_id: string,
 		body:
 			| { bonfireId: string; position: number }
-			| { categoryId: string | undefined | null; position: number }
+			| { parentId: string | undefined | null; position: number }
 			| { position: number },
 	) {
 		return this.client.post<TentViewDetailed>({
@@ -52,7 +55,7 @@ export default class HTTPTentManager extends CdsObjectManager {
 	}
 
 	delete(tent_id: string) {
-		return this.client.post<MessageViewBasic>({
+		return this.client.post<TentViewBasic>({
 			route: 'chat.campground.tent.deleteTent',
 			queries: { tent_id },
 		});

@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { droppable, type DroppableProps } from '@campground/ui';
 	import Wrapper from './Wrapper.svelte';
+	import type { WrapperProps } from './props.ts';
 
-	const props: DroppableProps = $props();
+	const props: Omit<WrapperProps<'div'>, 'children' | 'element'> = $props();
 </script>
 
 <Wrapper
 	element="div"
-	{@attach droppable(props)}
+	{...props}
 >
 	<span></span>
 </Wrapper>

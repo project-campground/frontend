@@ -71,3 +71,8 @@ export const PermissionMax = PermissionMaxGeneral | PermissionMaxContent;
 export const enum RoleFlag {
 	Default = 1 << 0,
 }
+
+export const enum TentType {
+	Text = `chat.campground.tent.text`,
+	Category = `chat.campground.tent.category`,
+}

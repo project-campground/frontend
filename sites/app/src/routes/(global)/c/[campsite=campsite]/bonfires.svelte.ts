@@ -1,17 +1,12 @@
 import type CdsClient from '#lib/api/cds/CdsClient.js';
 import type { BonfireViewInList } from '#lib/types/campground/bonfires.js';
-import type {
-	GetTentsOutput,
-	TentCategoryViewInList,
-	TentViewInList,
-} from '#lib/types/campground/tent.js';
+import type { TentViewInList } from '#lib/types/campground/tent.js';
 import { sortPositioned } from '#lib/util/item.js';
 import { aggregatePermissions, applyNestedPermissions } from '#lib/util/permissions.js';
 import type { CampsiteContext } from './context.svelte.ts';
 
 export class BonfireContext {
 	public tents: TentViewInList[];
-	public categories: TentCategoryViewInList[];
 	/**
 	 *
 	 */
@@ -24,13 +19,11 @@ export class BonfireContext {
 	constructor(
 		public id: string,
 		public campsiteContext: CampsiteContext,
-		private _output: GetTentsOutput,
+		private _output: TentViewInList[],
 	) {
-		sortPositioned(this._output.categories);
-		sortPositioned(this._output.tents);
+		sortPositioned(this._output);
 
-		this.tents = $state(this._output.tents);
-		this.categories = $state(this._output.categories);
+		this.tents = $state(this._output);
 		this.bonfire = $derived(this.campsiteContext.bonfires.find((x) => x.id === this.id)!);
 		this.permissions = $derived(
 			applyNestedPermissions(
@@ -40,12 +33,12 @@ export class BonfireContext {
 		);
 	}
 
-	public categoryPermission(id: string) {
-		const category = this.categories.find((x) => x.id === id);
+	public tentPermission(id: string) {
+		const tent = this.tents.find((x) => x.id === id);
 
-		if (!category) return 0n;
+		if (!tent) return 0n;
 
-		return applyNestedPermissions(this.permissions, aggregatePermissions(category.permissions));
+		return applyNestedPermissions(this.permissions, aggregatePermissions(tent.permissions));
 	}
 
 	public static async initialize(

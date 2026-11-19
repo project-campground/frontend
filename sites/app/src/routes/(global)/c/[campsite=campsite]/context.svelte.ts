@@ -3,7 +3,7 @@ import type { CampsiteViewDetailed } from '#lib/types/campground/campsites.js';
 import { PermissionMax, RoleFlag } from '#lib/util/constants.js';
 import { getContext, hasContext, setContext } from 'svelte';
 import type { BonfireContext } from './bonfires.svelte.ts';
-import type CdsClient from '#lib/api/http/CdsClient.ts';
+import type CdsClient from '#lib/api/cds/CdsClient.js';
 import type { AuthContext } from '#lib/context/auth/context.svelte.js';
 import { filter, type Unsubscribable } from 'rxjs';
 import type { BonfireViewInList } from '#lib/types/campground/bonfires.js';

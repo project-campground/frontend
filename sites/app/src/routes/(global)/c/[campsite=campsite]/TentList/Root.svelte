@@ -1,48 +1,41 @@
 <script lang="ts">
 	import { Stack } from '@campground/ui';
 	import TentListTent from './Tent.svelte';
-	import TentMover from '../../../../../lib/components/content/ContentMover/Discrete.svelte';
-	import { getCds } from '#lib/context/api.js';
-	import type { TentViewInList } from '#lib/types/campground/tent.js';
+	import type { TentViewApp } from './types.ts';
+	import { ContentMover } from '#lib/components/index.js';
 
 	const {
-		categoryId,
+		parentId,
+		descendantTents,
 		tents,
 		domain,
-	}: { categoryId?: string | null; tents: TentViewInList[]; domain: string } = $props();
+	}: {
+		parentId?: string | null;
+		descendantTents: TentViewApp[];
+		tents: TentViewApp[];
+		domain: string;
+	} = $props();
 
-	const bottomTents = $derived(tents.slice(-1));
-	const appview = getCds();
-
-	async function moveTentToBottom(tentId: string) {
-		const position = (bottomTents[0]?.position ?? -1) + 1;
-
-		return appview.tents.move(tentId, { categoryId: categoryId ?? '', position });
-	}
-
-	async function onMoveTo(movedTentId: string, movedToTentId: string) {
-		const movedToTent = tents.find((x) => x.id === movedToTentId);
-		const isInCategory = tents.findIndex((x) => x.id === movedTentId) >= 0;
-
-		return appview.tents.move(movedTentId, {
-			categoryId: isInCategory ? undefined : (categoryId ?? ''),
-			position: movedToTent?.position ?? 0,
-		});
-	}
+	const bottomTents = $derived([...descendantTents.slice(-1)]);
+	const disallowedTents = $derived([
+		...bottomTents.map((x) => x.id),
+		...(parentId ? [parentId] : []),
+	]);
 </script>
 
 <Stack gap={0.25}>
-	{#each tents as tent (tent.id)}
+	{#each descendantTents as tent (tent.id)}
 		<TentListTent
 			{tent}
+			{tents}
 			{domain}
-			{onMoveTo}
 		/>
 	{/each}
-	<TentMover
-		id="0"
-		disallowIds={bottomTents.map((x) => x.id)}
-		acceptGroups={['tent']}
-		onDrop={moveTentToBottom}
-	/>
+	<ContentMover.Placeholder
+		id=""
+		payload={{ parentId }}
+		disallow={disallowedTents}
+	>
+		{' '}
+	</ContentMover.Placeholder>
 </Stack>

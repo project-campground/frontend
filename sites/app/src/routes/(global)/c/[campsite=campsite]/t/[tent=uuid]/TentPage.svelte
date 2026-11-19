@@ -3,6 +3,7 @@
 	import { getCampsiteContext } from '../../context.svelte.ts';
 	import MemberSidebar from './Members/MemberSidebar.svelte';
 	import TextTent from './Text/TextTent.svelte';
+	import CategoryTent from './Category/CategoryTent.svelte';
 
 	const { tentId }: { tentId: string } = $props();
 	const campsiteContext = getCampsiteContext();
@@ -16,8 +17,10 @@
 	});
 </script>
 
-{#if tent?.type === 'text'}
+{#if tent?.type === 'chat.campground.tent.text'}
 	<TextTent {tent} />
+{:else}
+	<CategoryTent {tent} />
 {/if}
 
 <MemberSidebar {tent} />

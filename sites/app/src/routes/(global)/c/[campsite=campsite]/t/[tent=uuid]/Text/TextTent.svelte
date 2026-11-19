@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { Threaded } from '@campground/ui';
-	import TentWrapper from '../../TentWrapper.svelte';
 	import type { TentViewBasic } from '#lib/types/campground/tent.js';
-	import { IconHash } from '@tabler/icons-svelte';
 	import { getCds } from '#lib/context/api.js';
 	import { filter } from 'rxjs';
 	import type { WSMessageTypeToPayload } from '#lib/api/ws/types.js';
@@ -19,6 +17,7 @@
 	import type { TentMessagesOutput } from '#lib/types/campground/content.js';
 	import { MessageEditor } from '#lib/components/index.js';
 	import { getCampsiteContext } from '../../../context.svelte.ts';
+	import TentPageWrapper from '../TentPageWrapper.svelte';
 
 	const { tent }: { tent: TentViewBasic } = $props();
 
@@ -152,13 +151,7 @@
 	setTextTent(textTent);
 </script>
 
-<TentWrapper>
-	{#snippet icon()}
-		<IconHash />
-	{/snippet}
-	{#snippet title()}
-		{tent?.name}
-	{/snippet}
+<TentPageWrapper {tent}>
 	<div
 		class="content"
 		onscrollend={onScroll}
@@ -186,7 +179,7 @@
 			{/each}
 		</Threaded.Root>
 	</div>
-</TentWrapper>
+</TentPageWrapper>
 
 <style lang="scss">
 	.content {

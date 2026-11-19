@@ -4,18 +4,13 @@ import type { PermissionViewDetailed } from '../../types/campground/permissions.
 import type { MessageViewBasic } from '../../types/campground/content.ts';
 import type { MemberBanView, MemberRolesModified } from '../../types/campground/membership.ts';
 import type { CampsiteInviteViewBasic } from '../../types/campground/invites.ts';
-import type {
-	PermissionsDictionary,
-	PermissionsStateDictionary,
-} from '../../types/campground/permissions.ts';
-import type { TentCategoryViewDetailed, TentViewBasic } from '../../types/campground/tent.ts';
+import type { TentViewBasic } from '../../types/campground/tent.ts';
 import type { RoleView } from '#lib/types/campground/roles.js';
 
 export interface PermissionViewPayload {
-	roles: PermissionsDictionary;
-	bonfires: Record<string, PermissionsStateDictionary>;
-	categories: Record<string, PermissionsStateDictionary>;
-	tents: Record<string, PermissionsStateDictionary>;
+	roles: BigInt;
+	bonfires: Record<string, BigInt>;
+	tents: Record<string, BigInt>;
 }
 
 export type WSMessageTypeToPayload = {
@@ -42,11 +37,6 @@ export type WSMessageTypeToPayload = {
 	BonfireUpdated: BonfireViewInList;
 	BonfireMoved: BonfireViewInList;
 	BonfireDeleted: BonfireViewInList;
-
-	CategoryCreated: TentCategoryViewDetailed;
-	CategoryUpdated: TentCategoryViewDetailed;
-	CategoryMoved: TentCategoryViewDetailed;
-	CategoryDeleted: TentCategoryViewDetailed;
 
 	TentCreated: TentViewBasic;
 	TentUpdated: TentViewBasic;

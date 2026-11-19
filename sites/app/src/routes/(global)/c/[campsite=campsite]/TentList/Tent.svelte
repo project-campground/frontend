@@ -1,15 +1,20 @@
 <script lang="ts">
 	import {
-		draggable,
-		droppable,
 		getMenuPortal,
 		rightClickMenu,
 		MenuPortalInstance,
 		Menu,
 		rightClickMenuProps,
+		Group,
+		Stack,
+		Button,
+		TextBlock,
+		getDragAndDrop,
 	} from '@campground/ui';
 	import TentListButton from './TentListButton.svelte';
 	import {
+	IconCaretDownFilled,
+		IconCaretRightFilled,
 		IconClipboardFilled,
 		IconLinkFilled,
 		IconSettingsFilled,
@@ -18,34 +23,38 @@
 	import { LocaleMessage } from '@campground/locale';
 	import { localeStrings } from '#lib/locale/index.js';
 	import { TentSettings } from '#lib/components/settings/index.js';
-	import type { TentViewInList } from '#lib/types/campground/tent.js';
 	import { v4 } from 'uuid';
 	import { getCampsiteContext } from '../context.svelte.ts';
 	import { getPermissions, hasPermission } from '#lib/util/permissions.js';
-	import { PermissionFlag } from '#lib/util/constants.js';
+	import { PermissionFlag, TentType } from '#lib/util/constants.js';
 	import { tentUrl } from '#lib/util/url.js';
+	import type { TentViewApp } from './types.ts';
+	import TentList from './Root.svelte';
+	import { ContentMover } from '#lib/components/index.js';
 
 	const {
+		tents,
 		tent,
 		domain,
-		onMoveTo,
+		immovable,
 	}: {
-		tent: TentViewInList;
+		tents: TentViewApp[];
+		tent: TentViewApp;
 		domain: string;
-		onMoveTo?: (movedTentId: string, movedToTentId: string) => unknown;
+		immovable?: boolean;
 	} = $props();
 
 	const menuPortal = getMenuPortal();
 	const campsiteContext = getCampsiteContext();
 	const openBonfire = $derived(campsiteContext.openBonfire!);
-	const category = $derived(openBonfire.categories.find((x) => x.id === tent.categoryId));
 	const tentPermissions = $derived(
-		campsiteContext.ownerPermissions
-			?? getPermissions(
-				category ? getPermissions(openBonfire.permissions, category) : openBonfire.permissions,
-				tent,
-			),
+		campsiteContext.ownerPermissions ?? getPermissions(openBonfire.permissions, tent),
 	);
+	const descendants = $derived(tents.filter((sub) => sub.parentId === tent.id));
+
+	const isCategory = $derived(tent.type === TentType.Category);
+	const canMove = $derived(!immovable && hasPermission(campsiteContext.openBonfire?.tentPermission(tent.id) ?? 0n, PermissionFlag.ManageTents));
+	const dragAndDrop = getDragAndDrop();
 </script>
 
 {#snippet settings(instance: MenuPortalInstance<'delete'>)}
@@ -93,12 +102,50 @@
 	</Menu.Root>
 {/snippet}
 
-<TentListButton
-	{tent}
-	{domain}
-	{@attach onMoveTo ? draggable({ id: tent.id, groups: ['tent'] }) : null}
-	{@attach onMoveTo ?
-		droppable({ id: tent.id, acceptGroups: ['tent'], disallowIds: [tent.id], onDrop: onMoveTo })
-	:	null}
-	{@attach rightClickMenu(menuPortal, contextMenu)}
-/>
+{#snippet tentDisplay()}
+	<TentListButton
+		{tent}
+		{domain}
+		{@attach canMove ? dragAndDrop.draggable({ id: tent.id }) : null}
+		{@attach canMove ? dragAndDrop.droppable({ id: tent.id, disallow: [tent.id] }) : null}
+		{@attach rightClickMenu(menuPortal, contextMenu)}
+	/>
+{/snippet}
+
+{#if isCategory}
+	{let open = $state(true)}
+	<Stack gap={0}>
+		<Group gap={0.5}>
+			<TextBlock flex={1}>
+				{@render tentDisplay()}
+			</TextBlock>
+			<Button
+				color="neutral"
+				variant="plain"
+				padding="equal"
+				size="md"
+				onclick={() => open = !open}
+			>
+				{#if open}
+					<IconCaretDownFilled size="1rem" />
+				{:else}
+					<IconCaretRightFilled size="1rem" />
+				{/if}
+			</Button>
+		</Group>
+		{#if open}
+			<div class="descendants">
+				<TentList parentId={tent.id} {tents} descendantTents={descendants} {domain} />
+			</div>
+		{/if}
+	</Stack>
+{:else}
+	{@render tentDisplay()}
+{/if}
+
+<style lang="scss">
+	.descendants {
+		position: relative;
+		padding-inline-start: 1rem;
+	}
+</style>

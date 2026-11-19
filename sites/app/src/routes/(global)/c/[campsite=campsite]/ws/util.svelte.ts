@@ -1,17 +1,3 @@
-import type { CampsiteContext } from '../context.svelte.ts';
-
-export function findItemInOutput<T extends { id: string; bonfireId: string }>(
-	context: CampsiteContext,
-	propName: 'tents' | 'categories',
-	id: string,
-): [number, T | null] {
-	const updatedItemIndex = context.openBonfire?.[propName].findIndex((x) => x.id === id) ?? -1;
-	const updatedItem =
-		updatedItemIndex < 0 ? null : context.openBonfire![propName][updatedItemIndex]!;
-
-	return [updatedItemIndex, updatedItem as unknown as T | null];
-}
-
 /**
  * Replicates appview's make-room-for tents and categories mechanism for more accurate display.
  * @param payload

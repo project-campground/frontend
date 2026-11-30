@@ -13,6 +13,7 @@
 		gap,
 		gridColumn,
 		gridRow,
+		scrollSnap,
 		...props
 	}: RootProps = $props();
 </script>
@@ -22,6 +23,7 @@
 	data-overflow={overflow}
 	data-size={size ?? 'md'}
 	data-padding={padding ?? size ?? 'md'}
+	data-scroll-snap={scrollSnap}
 	style:--Card-gap={rem(gap)}
 	style:--Layout-flex={notInherited(flex)}
 	style:--Layout-gridColumn={notInherited(gridColumn)}
@@ -40,6 +42,7 @@
 	$card-padding: create-size-map(
 		(0.25rem 0.375rem, 0.5rem 0.75rem, 0.75rem 1rem, 1rem 1.25rem, 1.25rem 2rem, 2rem 3rem)
 	);
+	$scroll-snaps: start, end;
 
 	section {
 		@extend %Card;
@@ -58,6 +61,14 @@
 		}
 		&[data-level='subtle'] {
 			@extend %Card-subtle;
+		}
+		&[data-scroll-snap] {
+			scroll-snap-stop: always;
+		}
+		@each $snap in $scroll-snaps {
+			&[data-scroll-snap='#{$snap}'] {
+				scroll-snap-align: $snap;
+			}
 		}
 		@each $size, $values in $card-padding {
 			&[data-size='#{$size}'] {

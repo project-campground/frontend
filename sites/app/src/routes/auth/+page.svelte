@@ -20,9 +20,9 @@
 
 <script>
 	import { LocaleMessage } from '@campground/locale';
-	import { Card, Group, Section, Stack, Divider, TextBlock, Button } from '@campground/ui';
+	import { Card, Group, Section, Stack, Divider, Button } from '@campground/ui';
 	import { IconPlus, IconUserFilled, IconUserPlus, IconX } from '@tabler/icons-svelte';
-	import { getAuth } from '#lib/context/auth/context.svelte.ts';
+	import { getAuth } from '#lib/context/auth/context.svelte.js';
 
 	const session = getAuth();
 </script>

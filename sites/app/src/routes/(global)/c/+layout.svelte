@@ -25,14 +25,24 @@
 
 	.container {
 		display: grid;
-		grid-template-columns: 20rem 1fr 20rem;
-		grid-template-rows: 100%;
-		padding: 0.5rem;
-		gap: 0.5rem;
 		box-sizing: border-box;
-		max-width: 100%;
-		width: 100%;
-		min-width: 100%;
+		grid-template-rows: 100%;
+
+		@include mobile-only {
+			grid-template-columns: 100vw 100vw 100vw;
+		}
+		@include tablet-only {
+			grid-template-columns: 50vw 100vw 50vw;
+		}
+
+		@include desktop-sm-up {
+			padding: 0.5rem;
+			grid-template-columns: 20rem 1fr 20rem;
+			gap: 0.5rem;
+			max-width: 100%;
+			width: 100%;
+			min-width: 100%;
+		}
 	}
 	.full {
 		grid-column: 1 / 4;

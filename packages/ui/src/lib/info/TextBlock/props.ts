@@ -11,7 +11,7 @@ export default interface TextBlockProps extends BaseTextProps, InFlexLayout {
 
 	pl?: number;
 	pr?: number;
-	hideOnMobile?: boolean;
+	breakpoint?: 'mobile';
 	class?: ClassValue;
 
 	children?: Snippet;

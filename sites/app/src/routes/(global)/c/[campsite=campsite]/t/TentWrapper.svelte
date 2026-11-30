@@ -18,6 +18,7 @@
 	level="subtle"
 	size="xl"
 	overflow="visible"
+	scrollSnap="start"
 	{gridColumn}
 >
 	<Card.Overflow flex={1}>

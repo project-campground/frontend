@@ -1,16 +1,17 @@
 import adapterNode from '@sveltejs/adapter-node';
 import adapterStatic from '@sveltejs/adapter-static';
-import { vitePreprocess, type SvelteConfig } from '@sveltejs/vite-plugin-svelte';
+import type { Config } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import path from 'node:path';
 
 const mostTopDir = path.join(import.meta.dirname, '../../../..');
 
-const createConfig = (
-	packageName: string,
-	type: 'static' | 'lib' | 'node' = 'node',
-): SvelteConfig & { adapter: unknown } => ({
-	preprocess: vitePreprocess({ style: true, script: false }),
+const createConfig = (packageName: string, type: 'static' | 'lib' | 'node' = 'node'): Config => ({
+	preprocess: vitePreprocess({ style: { forceOptimizeDeps: true }, script: false }),
 	compilerOptions: {
+		preserveComments: false,
+		preserveWhitespace: false,
+		modernAst: true,
 		experimental: { async: true },
 		// Makes theming a bit more predictable
 		cssHash: ({ name, filename }) => {
@@ -32,7 +33,7 @@ const createConfig = (
 	adapter:
 		type === 'lib' ? undefined
 		: type === 'static' ? adapterStatic()
-		: adapterNode({ precompress: false }),
+		: adapterNode({ precompress: true }),
 });
 
 export default createConfig;

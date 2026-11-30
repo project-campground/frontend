@@ -11,6 +11,7 @@ export interface RootProps extends StackedProps, InGridLayout, InFlexLayout {
 	gap?: Size;
 	padding?: ComponentSizeWithNone;
 	children: Snippet;
+	scrollSnap?: 'start' | 'end';
 	overflow?: 'auto' | 'visible' | 'hidden';
 }
 export interface LayoutItemProps extends StackedProps, InFlexLayout {

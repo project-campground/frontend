@@ -9,6 +9,7 @@ import packageJson from './package.json' with { type: 'json' };
 const packageName = packageJson.name.split('/').slice(-1)[0]!;
 
 export default defineConfig({
+	css: { transformer: 'lightningcss' },
 	plugins: [
 		enhancedImages(),
 		sveltekit(createConfig(packageName, 'node')),

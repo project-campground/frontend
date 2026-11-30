@@ -19,7 +19,7 @@
 
 <div class="page">
 	<div class="card">
-		<Card.Root size="lg" overflow="visible">
+		<Card.Root size="lg" overflow="visible" scrollSnap="start">
 			<Card.Content gap="xl" flex={1} overflow="visible">
 				<svelte:boundary>
 					{#snippet pending()}

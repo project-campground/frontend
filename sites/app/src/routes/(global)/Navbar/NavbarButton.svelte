@@ -7,7 +7,8 @@
 		activeExcept,
 		href,
 		children,
-	}: { href?: string; children: Snippet; activeExcept?: string[] } = $props();
+		label,
+	}: { href?: string; children: Snippet; activeExcept?: string[]; label?: string } = $props();
 
 	const isActive = $derived(
 		href
@@ -28,7 +29,10 @@
 			</div>
 		</Card.Overflow>
 		{#if href}
-			<Card.Click {href} />
+			<Card.Click
+				{href}
+				aria-label={label}
+			/>
 		{/if}
 	</Card.Root>
 </div>
@@ -44,15 +48,21 @@
 	.content {
 		display: flex;
 		flex-direction: row-reverse;
-		align-items: center;
-		justify-content: center;
 		color: var(--foreground-body);
 		transition: color $transition-time-md;
 		gap: 1ch;
 		// - 2px for border and - 1rem for padding
 		height: calc(var(--GlobalLayout-navHeight) - 0.5rem - 2px);
 		min-width: calc(var(--GlobalLayout-navHeight) - 0.5rem - 1rem - 2px);
-		padding: 0 0.5rem;
+		padding: 0 1rem;
+
+		align-items: center;
+		justify-content: start;
+
+		@include desktop-sm-up {
+			padding: 0 0.5rem;
+			justify-content: center;
+		}
 
 		.container:hover & {
 			color: var(--foreground-heading);

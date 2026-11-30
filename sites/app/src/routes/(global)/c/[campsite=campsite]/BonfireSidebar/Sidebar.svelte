@@ -10,6 +10,7 @@
 <Card.Root
 	level="subtle"
 	size="xl"
+	scrollSnap="start"
 >
 	<Card.Overflow
 		align="stretch"

@@ -5,7 +5,7 @@
 	const { children }: { children: Snippet } = $props();
 </script>
 
-<div class={['GlobalLayoutRoot']}>
+<div>
 	<GlobalNavbar />
 	{@render children()}
 </div>
@@ -13,7 +13,7 @@
 <style lang="scss">
 	@use '@campground/ui' as *;
 
-	.GlobalLayoutRoot {
+	div {
 		display: grid;
 		grid-template-rows: var(--GlobalLayout-navHeight) calc(100% - var(--GlobalLayout-navHeight));
 		height: 100%;

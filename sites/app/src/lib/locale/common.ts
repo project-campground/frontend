@@ -1,6 +1,11 @@
 import { defineMessages } from '@formatjs/svelte-intl';
 
 export const appCommonMessages = defineMessages({
+	title: {
+		id: 'app.common.title',
+		defaultMessage: '{title} | Campground',
+		description: 'Title for the Campground web app',
+	},
 	copy: {
 		id: 'app.common.copy',
 		defaultMessage: 'Copy',

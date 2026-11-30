@@ -43,11 +43,26 @@
 <script lang="ts">
 	import type { LayoutProps } from './$types.d.ts';
 	import { BrandLogo, Button, Card, Group, Link, Para, Stack, Portals } from '@campground/ui';
-	import { LocaleMessage } from '@campground/locale';
+	import { getLocale, LocaleMessage } from '@campground/locale';
 	import { IconCaretLeftFilled } from '@tabler/icons-svelte';
+	import { localeStrings } from '#lib/locale/index.js';
+
+	const locale = getLocale();
 
 	const { children, data }: LayoutProps = $props();
 </script>
+
+<svelte:head>
+	<title>
+		{locale.formatMessage(localeStrings.common.title, {
+			title: locale.formatMessage(localeHeaders['']),
+		})}
+	</title>
+	<meta
+		name="description"
+		content={locale.formatMessage(localeDescriptions[''])}
+	/>
+</svelte:head>
 
 <Portals.Root flex>
 	<div class="Auth container">
@@ -74,11 +89,16 @@
 						>
 							<Group>
 								{#if data.page}
-									<Link href="/auth">
+									<Link
+										href="/auth"
+										aria-label={locale.formatMessage(localeStrings.common.back)}
+									>
 										<Button
 											color="neutral"
 											variant="soft"
 											size="xs"
+											tabindex={0}
+											aria-label={locale.formatMessage(localeStrings.common.back)}
 										>
 											<IconCaretLeftFilled />
 										</Button>

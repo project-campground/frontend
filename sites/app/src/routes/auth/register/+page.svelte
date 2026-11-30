@@ -5,6 +5,16 @@
 	import { defineMessages } from '@formatjs/svelte-intl';
 
 	const messages = defineMessages({
+		title: {
+			id: `app.auth.register.title`,
+			defaultMessage: `Create account`,
+			description: `The title for the register page`,
+		},
+		summary: {
+			id: `app.auth.login.summary`,
+			defaultMessage: `Create a new Campground account`,
+			description: `The description for the register page`,
+		},
 		rememberAccount: {
 			id: `app.auth.remember`,
 			defaultMessage: `Remember your account locally?`,
@@ -60,19 +70,19 @@
 	} from '@campground/form';
 	import { LocaleMessage, getLocale } from '@campground/locale';
 	import { Group, Section, TextBlock, Accordion, Alert, Para, Debounced } from '@campground/ui';
-	import { defaultPds } from '../../PdsClientnfig.js';
 	import { IconInfoCircleFilled, IconWorldFilled, IconXFilled } from '@tabler/icons-svelte';
-	import { getAuth } from '#lib/context/auth/context.svelte.ts';
-	import HTTPAtprotoClient from '#lib/api/http/PdsClient.ts';
+	import { getAuth } from '#lib/context/auth/context.svelte.js';
+	import HTTPAtprotoClient from '#lib/api/pds/PdsClient.js';
 	import type { DescribedServer } from '#lib/types/atproto/server.js';
 	import XrpcError from '#lib/api/XrpcError.js';
 	import KnownPdsOptions from '../KnownPdsOptions.svelte';
 	import { authMessages } from '../messages.ts';
 	import { localeStrings } from '#lib/locale/index.js';
+	import { defaultPds } from '#lib/api/api.config.js';
 
 	let passwordToConfirm = $state('');
 
-	const intl = getLocale();
+	const locale = getLocale();
 	let error: Error | null = $state(null);
 
 	const session = getAuth();
@@ -93,7 +103,7 @@
 	});
 
 	const onSubmit: FormProps['onSubmit'] = async (fields: Record<string, string>) => {
-		consPdsClient...details } = fields as {
+		const { pds, handle, ...details } = fields as {
 			handle: string;
 			email: string;
 			password: string;
@@ -112,7 +122,19 @@
 	};
 </script>
 
-<PdsClient
+<svelte:head>
+	<title>
+		{locale.formatMessage(localeStrings.common.title, {
+			title: locale.formatMessage(messages.title),
+		})}
+	</title>
+	<meta
+		name="description"
+		content={locale.formatMessage(messages.summary)}
+	/>
+</svelte:head>
+
+<Form {onSubmit}>
 	{#if !(describedServer instanceof Error) && describedServer.inviteCodeRequired}
 		<Section>
 			<FieldControl
@@ -125,7 +147,7 @@
 				<TextField
 					format={{
 						regex: /^[A-Za-z0-9]+([-][A-Za-z0-9]+(?:[:][0-9]+)?)+$/,
-						errorMessage: intl.formatMessage(messages.expectedInvite) as string,
+						errorMessage: locale.formatMessage(messages.expectedInvite) as string,
 					}}
 				/>
 				<FieldError></FieldError>
@@ -144,7 +166,7 @@
 				placeholder="example_handle"
 				format={{
 					regex: /^[A-Za-z0-9_+-]{3,}$/,
-					errorMessage: intl.formatMessage(messages.expectedHandle),
+					errorMessage: locale.formatMessage(messages.expectedHandle),
 				}}
 			>
 				{#snippet right()}
@@ -169,7 +191,7 @@
 				placeholder="example@example.com"
 				format={{
 					regex: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-					errorMessage: intl.formatMessage(messages.expectedEmail),
+					errorMessage: locale.formatMessage(messages.expectedEmail),
 				}}
 			/>
 			<FieldError></FieldError>
@@ -186,7 +208,7 @@
 			</FieldLabel>
 			<TextField
 				type="password"
-				placeholder={intl.formatMessage(messages.passwordPlaceholder)}
+				placeholder={locale.formatMessage(messages.passwordPlaceholder)}
 			/>
 			<FieldError></FieldError>
 		</FieldControl>
@@ -199,10 +221,10 @@
 			</FieldLabel>
 			<TextField
 				type="password"
-				placeholder={intl.formatMessage(messages.passwordConfirmPlaceholder)}
+				placeholder={locale.formatMessage(messages.passwordConfirmPlaceholder)}
 				format={{
 					value: passwordToConfirm,
-					errorMessage: intl.formatMessage(messages.passwordMismatch),
+					errorMessage: locale.formatMessage(messages.passwordMismatch),
 				}}
 			/>
 			<FieldError></FieldError>
@@ -222,7 +244,7 @@
 				placeholder={defaultPds.url}
 				format={{
 					regex: /^(https?[:]\/\/)(localhost[:][0-9]{2,}|([A-Za-z0-9_+-]+[.])+([A-Za-z0-9_+-]{2,}))$/,
-					errorMessage: intl.formatMessage(authMessages.expectedPds),
+					errorMessage: locale.formatMessage(authMessages.expectedPds),
 				}}
 			>
 				{#snippet left()}

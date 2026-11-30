@@ -57,6 +57,7 @@
 			size="xl"
 			padding="sm"
 			flex={1}
+			scrollSnap="start"
 		>
 			<Card.Content flex={1}>
 				<Tabs.Root>

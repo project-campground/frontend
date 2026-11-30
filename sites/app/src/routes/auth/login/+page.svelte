@@ -5,6 +5,16 @@
 	import { defineMessages } from '@formatjs/svelte-intl';
 
 	const messages = defineMessages({
+		title: {
+			id: `app.auth.login.title`,
+			defaultMessage: `Sign in`,
+			description: `The title for the login page`,
+		},
+		summary: {
+			id: `app.auth.login.summary`,
+			defaultMessage: `Sign into your Campground account`,
+			description: `The description for the login page`,
+		},
 		rememberAccount: {
 			id: `app.auth.remember`,
 			defaultMessage: `Remember your account locally?`,
@@ -38,7 +48,7 @@
 	import { Group, Section, Accordion, Alert } from '@campground/ui';
 	import { defaultPds } from '#lib/api/api.config.js';
 	import { IconWorldFilled, IconXFilled } from '@tabler/icons-svelte';
-	import { getAuth } from '#lib/context/auth/context.svelte.ts';
+	import { getAuth } from '#lib/context/auth/context.svelte.js';
 	import KnownPdsOptions from '../KnownPdsOptions.svelte';
 	import { authMessages } from '../messages.ts';
 	import { localeStrings } from '#lib/locale/index.js';
@@ -66,6 +76,18 @@
 
 	const queryValues = $derived(new URLSearchParams(window.location.search));
 </script>
+
+<svelte:head>
+	<title>
+		{locale.formatMessage(localeStrings.common.title, {
+			title: locale.formatMessage(messages.title),
+		})}
+	</title>
+	<meta
+		name="description"
+		content={locale.formatMessage(messages.summary)}
+	/>
+</svelte:head>
 
 <Form {onSubmit}>
 	<Section>

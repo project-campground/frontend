@@ -42,6 +42,7 @@
 	<Card.Root
 		size="xl"
 		level="subtle"
+		scrollSnap="start"
 	>
 		<Card.Overflow>
 			<div class="side">
@@ -92,12 +93,25 @@
 </div>
 
 <style lang="scss">
+	@use '@campground/ui' as *;
+
 	.container {
 		display: grid;
-		gap: 0.5rem;
-		grid-template-columns: 20rem 1fr 20rem;
 		grid-template-rows: 1fr;
-		padding: 0.5rem;
+		box-sizing: border-box;
+		@include mobile-only {
+			width: 200vw;
+			grid-template-columns: 1fr 1fr;
+		}
+		@include tablet-only {
+			width: 150vw;
+			grid-template-columns: 50vw 100vw;
+		}
+		@include desktop-sm-up {
+			padding: 0.5rem;
+			gap: 0.5rem;
+			grid-template-columns: 20rem 1fr 20rem;
+		}
 	}
 	.side {
 		padding: 0.5rem 0.5rem;

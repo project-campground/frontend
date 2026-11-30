@@ -5,8 +5,7 @@
 
 	const {
 		children,
-		class: className,
-		hideOnMobile,
+		breakpoint,
 		pl,
 		pr,
 		float,
@@ -20,11 +19,11 @@
 </script>
 
 <span
-	class={[hideOnMobile && `hideOnMobile`, className]}
 	data-float={float}
 	data-align={align}
 	data-level={level}
 	data-text-align={textAlign}
+	data-breakpoint={breakpoint}
 	{...baseTextProps(props)}
 	style:--BaseText-fontSize={em(fontSize)}
 	style:--TextBlock-paddingLeft={toSpacingPx(pl)}
@@ -60,8 +59,8 @@
 			}
 		}
 
-		&.hideOnMobile {
-			@include tablet-down {
+		&[data-breakpoint='mobile'] {
+			@include desktop-sm-up {
 				display: none;
 			}
 		}

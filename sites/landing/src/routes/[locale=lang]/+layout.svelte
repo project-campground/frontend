@@ -19,6 +19,21 @@
 	});
 </script>
 
+<svelte:head>
+	<meta
+		property="og:locale"
+		content={params.locale}
+	/>
+	<meta
+		property="og:locale:alternate"
+		content="en_US"
+	/>
+	<meta
+		property="og:locale:alternate"
+		content="es_ES"
+	/>
+</svelte:head>
+
 <div
 	class="Layout wrapper"
 	lang={params.locale}

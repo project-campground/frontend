@@ -28,7 +28,7 @@
 	import { getCampsiteContext } from '../../context.svelte.ts';
 	import TentWrapper from '../TentWrapper.svelte';
 	import { IconUserFilled } from '@tabler/icons-svelte';
-	import { getLocale, LocaleMessage } from '@campground/locale';
+	import { getLocale, LocaleMessage, siteLocale } from '@campground/locale';
 	import { localeStrings } from '#lib/locale/index.js';
 	import { DataTable } from '@campground/data';
 	import { getCds } from '#lib/context/api.js';
@@ -85,6 +85,28 @@
 		<Role.Adder roles={roles[0]} onAdd={(roleId) => addMemberRole(item.user.did, roleId)} />
 	</Group>
 {/snippet}
+
+<svelte:head>
+	{const title = $derived(locale.formatMessage(localeStrings.common.title, {
+		title: locale.formatMessage(localeStrings.tents.bulletin),
+	}))}
+	{const description = $derived(locale.formatMessage(siteLocale.description))}
+	<title>
+		{title}
+	</title>
+	<meta
+		name="description"
+		content={description}
+	/>
+	<meta
+		property="og:title"
+		content={title}
+	/>
+	<meta
+		property="og:description"
+		content={description}
+	/>
+</svelte:head>
 
 <TentWrapper>
 	{#snippet icon()}

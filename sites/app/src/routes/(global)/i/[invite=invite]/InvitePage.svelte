@@ -22,7 +22,7 @@
 	import { getCds } from '#lib/context/api.js';
 	import { localeStrings } from '#lib/locale/index.js';
 	import { goto } from '$app/navigation';
-	import { LocaleMessage } from '@campground/locale';
+	import { getLocale, LocaleMessage, siteLocale } from '@campground/locale';
 	import { Button, Group, Para, Stack } from '@campground/ui';
 	import { defineMessages } from '@formatjs/svelte-intl';
 	import { IconUserFilled } from '@tabler/icons-svelte';
@@ -33,6 +33,7 @@
 	const appview = getCds();
 	const invite = $derived(await appview.invites.get(id));
 	const campsite = $derived(invite.campsite);
+	const locale = getLocale();
 
 	async function onAccept() {
 		return appview.invites.use(id).then(() => {
@@ -44,6 +45,19 @@
 		return goto('/');
 	}
 </script>
+
+<svelte:head>
+	{const title = $derived(locale.formatMessage(localeStrings.common.title, {
+		title: campsite.name,
+	}))}
+	<title>
+		{title}
+	</title>
+	<meta
+		property="og:title"
+		content={title}
+	/>
+</svelte:head>
 
 <Stack
 	align="stretch"

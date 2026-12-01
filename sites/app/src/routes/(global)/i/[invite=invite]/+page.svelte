@@ -7,15 +7,30 @@
 	import { getAuth } from '#lib/context/auth/context.svelte.js';
 	import { setCds } from '#lib/context/api.js';
 	import InvitePageSkeleton from './InvitePageSkeleton.svelte';
+	import { getLocale, siteLocale } from '@campground/locale';
+	import { localeStrings } from '#lib/locale/index.js';
 
 	const { params }: PageProps = $props();
 	const [id, domain] = $derived(params.invite.split('@'));
 
+	const locale = getLocale();
 	const session = getAuth();
 	const cds = new CdsClient(session, () => domain);
 
 	setCds(cds);
 </script>
+
+<svelte:head>
+	{const description = $derived(locale.formatMessage(siteLocale.description))}
+	<meta
+		name="description"
+		content={description}
+	/>
+	<meta
+		property="og:description"
+		content={description}
+	/>
+</svelte:head>
 
 <div class="page">
 	<div class="card">

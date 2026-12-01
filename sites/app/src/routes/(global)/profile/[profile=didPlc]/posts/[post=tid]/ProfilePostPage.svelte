@@ -25,7 +25,8 @@
 	import ProfilePostCreator from '../../ProfilePostCreator.svelte';
 	import type { ProfilePostViewBasic } from '#lib/types/campground/user.js';
 	import { defineMessages } from '@formatjs/svelte-intl';
-	import { LocaleMessage } from '@campground/locale';
+	import { getLocale, LocaleMessage } from '@campground/locale';
+	import { localeStrings } from '#lib/locale/index.js';
 
 	const appview = getCds();
 	const currentUser = getSession();
@@ -66,7 +67,36 @@
 	const { did, postId }: Props = $props();
 
 	const profilePost = $derived(await appview.profilePosts.get(did, postId));
+	const locale = getLocale();
 </script>
+
+<svelte:head>
+	{const title = $derived(locale.formatMessage(localeStrings.common.title, { title: profilePost.author.displayName ?? profilePost.author.handle }))}
+	{const description = $derived(`${profilePost.content.slice(0, 128)}${profilePost.content.length > 128 ? '...' : ''}`)}
+	<title>
+		{title}
+	</title>
+	<meta
+		name="description"
+		content={description}
+	/>
+	<meta
+		property="og:title"
+		content={title}
+	/>
+	<meta
+		property="og:description"
+		content={description}
+	/>
+	<meta
+		property="og:type"
+		content="rich"
+	/>
+	<meta
+		property="og:profile:username"
+		content={profilePost.author.displayName ?? profilePost.author.handle}
+	/>
+</svelte:head>
 
 {#if profilePost.parent}
 	<div class="parent">

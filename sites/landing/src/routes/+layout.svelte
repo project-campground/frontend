@@ -5,6 +5,21 @@
 	const { children }: LayoutProps = $props();
 </script>
 
+<svelte:head>
+	<meta
+		property="og:site_name"
+		content="Campground"
+	/>
+	<meta
+		name="theme-color"
+		content="#ff5a26"
+	/>
+	<meta
+		name="color-scheme"
+		content="dark light"
+	/>
+</svelte:head>
+
 <Main>
 	{@render children()}
 </Main>

@@ -158,28 +158,12 @@
 <svelte:head>
 	<title>Campground — Gather around the fire, friends</title>
 	<meta
-		property="og:site_name"
-		content="Campground"
-	/>
-	<meta
 		property="og:title"
 		content="Campground — Gather around the fire, friends"
 	/>
 	<meta
 		property="og:description"
 		content="Campground is the best place for you and your friends to hang out, create communities, and have fun without any hassle!"
-	/>
-	<meta
-		property="og:locale"
-		content="en_US"
-	/>
-	<meta
-		property="og:locale:alternate"
-		content="en_US"
-	/>
-	<meta
-		property="og:locale:alternate"
-		content="es_ES"
 	/>
 </svelte:head>
 

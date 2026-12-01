@@ -24,7 +24,7 @@
 <script lang="ts">
 	import { getCds } from '#lib/context/api.js';
 	import { PagePlaceholder, Para, Tabs } from '@campground/ui';
-	import { LocaleMessage } from '@campground/locale';
+	import { getLocale, LocaleMessage, siteLocale } from '@campground/locale';
 	import { IconArrowBack, IconFlameFilled } from '@tabler/icons-svelte';
 	import ProfileFeed from './ProfileFeed.svelte';
 	import { getSession } from '#lib/context/session/context.svelte.js';
@@ -73,7 +73,36 @@
 	const { did }: Props = $props();
 
 	const profile = $derived(await appview.profiles.get(did));
+	const locale = getLocale();
 </script>
+
+<svelte:head>
+	{const title = $derived(locale.formatMessage(localeStrings.common.title, { title: profile.displayName }))}
+	{const description = $derived(profile.tagline ?? profile.description ?? locale.formatMessage(siteLocale.description))}
+	<title>
+		{title}
+	</title>
+	<meta
+		name="description"
+		content={description}
+	/>
+	<meta
+		property="og:title"
+		content={title}
+	/>
+	<meta
+		property="og:description"
+		content={description}
+	/>
+	<meta
+		property="og:type"
+		content="profile"
+	/>
+	<meta
+		property="og:profile:username"
+		content={profile.displayName}
+	/>
+</svelte:head>
 
 <ProfilePageHeader>
 	{#snippet banner()}

@@ -9,6 +9,26 @@
 	const { params }: PageProps = $props();
 </script>
 
+<svelte:head>
+	{const title = $derived(locale.formatMessage(localeStrings.common.title, { title: tent.name }))}
+	{const description = $derived(tent.description ?? locale.formatMessage(siteLocale.description))}
+	<title>
+		{title}
+	</title>
+	<meta
+		name="description"
+		content={description}
+	/>
+	<meta
+		property="og:title"
+		content={title}
+	/>
+	<meta
+		property="og:description"
+		content={description}
+	/>
+</svelte:head>
+
 <div class="container">
 	<svelte:boundary>
 		{#snippet pending()}

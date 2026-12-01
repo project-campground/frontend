@@ -26,6 +26,17 @@
 	onMount(async () => session.preferences.init());
 </script>
 
+<svelte:head>
+	<meta
+		property="og:site_name"
+		content="Campground"
+	/>
+	<meta
+		property="og:locale"
+		content={locale.id}
+	/>
+</svelte:head>
+
 <Main>
 	{@render children()}
 </Main>
